@@ -1,0 +1,228 @@
+{
+  "h1_overall": {
+    "n": 114,
+    "importance_mean": 4.461,
+    "importance_sd": 0.388,
+    "importance_median": 4.4,
+    "implementation_mean": 3.111,
+    "implementation_sd": 0.634,
+    "implementation_median": 3.0,
+    "gap_mean": 1.351,
+    "gap_sd": 0.637,
+    "gap_ci95": [
+      1.233,
+      1.47
+    ],
+    "gap_median": 1.4,
+    "shapiro_w": 0.9801,
+    "shapiro_p": 0.086931,
+    "wilcoxon_w": 15.5,
+    "wilcoxon_p": 8.83398e-20,
+    "rank_biserial_r": 0.995,
+    "paired_t": 22.635,
+    "paired_t_p": 8.62711e-44,
+    "cohens_dz": 2.12,
+    "pct_positive_gap": 95.61
+  },
+  "h2_governance": {
+    "formal_n": 54,
+    "formal_gap_mean": 0.985,
+    "formal_gap_sd": 0.585,
+    "formal_gap_median": 1.0,
+    "no_formal_n": 50,
+    "no_formal_gap_mean": 1.668,
+    "no_formal_gap_sd": 0.476,
+    "no_formal_gap_median": 1.6,
+    "mann_whitney_u": 522.0,
+    "p": 6.15686e-08,
+    "rank_biserial_r": -0.613
+  },
+  "h3_training": {
+    "spearman_rho_impl": 0.562,
+    "spearman_p_impl": 8.03332e-11,
+    "spearman_rho_gap": -0.423,
+    "spearman_p_gap": 2.80949e-06
+  },
+  "h4_barriers": {
+    "press_res_n": 35,
+    "press_res_gap_mean": 1.594,
+    "press_res_gap_sd": 0.573,
+    "press_res_gap_median": 1.6,
+    "other_n": 79,
+    "other_gap_mean": 1.243,
+    "other_gap_sd": 0.638,
+    "other_gap_median": 1.2,
+    "mann_whitney_u": 1827.0,
+    "p": 0.00609897,
+    "rank_biserial_r": 0.322
+  },
+  "ols_hc3_mean_gap": {
+    "n": 102,
+    "r2": 0.3915,
+    "adj_r2": 0.3462,
+    "f_stat": 8.232,
+    "f_p": 8.42561e-08,
+    "terms": [
+      {
+        "term": "Intercept",
+        "coef": 1.4237,
+        "se_hc3": 0.1734,
+        "z": 8.21,
+        "p": 2.21669e-16,
+        "ci95_low": 1.0838,
+        "ci95_high": 1.7636
+      },
+      {
+        "term": "C(AI_ethics_training, Treatment(reference=\"No training\"))[T.Occasional awareness session]",
+        "coef": -0.1809,
+        "se_hc3": 0.1549,
+        "z": -1.168,
+        "p": 0.242775,
+        "ci95_low": -0.4845,
+        "ci95_high": 0.1226
+      },
+      {
+        "term": "C(AI_ethics_training, Treatment(reference=\"No training\"))[T.Regular formal training]",
+        "coef": -0.2906,
+        "se_hc3": 0.2053,
+        "z": -1.415,
+        "p": 0.156942,
+        "ci95_low": -0.6929,
+        "ci95_high": 0.1118
+      },
+      {
+        "term": "C(AI_ethics_training, Treatment(reference=\"No training\"))[T.Self-learning only]",
+        "coef": 0.0119,
+        "se_hc3": 0.1665,
+        "z": 0.072,
+        "p": 0.942904,
+        "ci95_low": -0.3144,
+        "ci95_high": 0.3383
+      },
+      {
+        "term": "C(Organisation_type, Treatment(reference=\"Enterprise/internal IT\"))[T.Outsourcing/vendor]",
+        "coef": 0.195,
+        "se_hc3": 0.1459,
+        "z": 1.336,
+        "p": 0.181459,
+        "ci95_low": -0.091,
+        "ci95_high": 0.4811
+      },
+      {
+        "term": "C(Organisation_type, Treatment(reference=\"Enterprise/internal IT\"))[T.Product organisation]",
+        "coef": 0.3087,
+        "se_hc3": 0.1497,
+        "z": 2.062,
+        "p": 0.0392258,
+        "ci95_low": 0.0152,
+        "ci95_high": 0.6021
+      },
+      {
+        "term": "Formal_Gov",
+        "coef": -0.3679,
+        "se_hc3": 0.1191,
+        "z": -3.09,
+        "p": 0.00200375,
+        "ci95_low": -0.6012,
+        "ci95_high": -0.1345
+      },
+      {
+        "term": "Barrier_PressRes",
+        "coef": 0.1781,
+        "se_hc3": 0.1168,
+        "z": 1.525,
+        "p": 0.12732,
+        "ci95_low": -0.0508,
+        "ci95_high": 0.4071
+      }
+    ]
+  },
+  "ols_hc3_mean_implementation": {
+    "n": 102,
+    "r2": 0.55,
+    "adj_r2": 0.5164,
+    "f_stat": 21.173,
+    "f_p": 7.23205e-17,
+    "terms": [
+      {
+        "term": "Intercept",
+        "coef": 2.8895,
+        "se_hc3": 0.1713,
+        "z": 16.866,
+        "p": 7.96871e-64,
+        "ci95_low": 2.5537,
+        "ci95_high": 3.2252
+      },
+      {
+        "term": "C(AI_ethics_training, Treatment(reference=\"No training\"))[T.Occasional awareness session]",
+        "coef": 0.3687,
+        "se_hc3": 0.1372,
+        "z": 2.687,
+        "p": 0.00719996,
+        "ci95_low": 0.0998,
+        "ci95_high": 0.6376
+      },
+      {
+        "term": "C(AI_ethics_training, Treatment(reference=\"No training\"))[T.Regular formal training]",
+        "coef": 0.5717,
+        "se_hc3": 0.171,
+        "z": 3.342,
+        "p": 0.000830594,
+        "ci95_low": 0.2364,
+        "ci95_high": 0.9069
+      },
+      {
+        "term": "C(AI_ethics_training, Treatment(reference=\"No training\"))[T.Self-learning only]",
+        "coef": -0.049,
+        "se_hc3": 0.1311,
+        "z": -0.374,
+        "p": 0.708403,
+        "ci95_low": -0.3059,
+        "ci95_high": 0.2078
+      },
+      {
+        "term": "C(Organisation_type, Treatment(reference=\"Enterprise/internal IT\"))[T.Outsourcing/vendor]",
+        "coef": -0.1123,
+        "se_hc3": 0.1401,
+        "z": -0.802,
+        "p": 0.422667,
+        "ci95_low": -0.3869,
+        "ci95_high": 0.1622
+      },
+      {
+        "term": "C(Organisation_type, Treatment(reference=\"Enterprise/internal IT\"))[T.Product organisation]",
+        "coef": -0.3306,
+        "se_hc3": 0.1793,
+        "z": -1.844,
+        "p": 0.0652175,
+        "ci95_low": -0.682,
+        "ci95_high": 0.0208
+      },
+      {
+        "term": "Formal_Gov",
+        "coef": 0.364,
+        "se_hc3": 0.1261,
+        "z": 2.887,
+        "p": 0.00389545,
+        "ci95_low": 0.1168,
+        "ci95_high": 0.6112
+      },
+      {
+        "term": "Barrier_PressRes",
+        "coef": -0.2011,
+        "se_hc3": 0.1179,
+        "z": -1.706,
+        "p": 0.088003,
+        "ci95_low": -0.4321,
+        "ci95_high": 0.0299
+      }
+    ]
+  },
+  "robustness": {
+    "n115_overall_gap_mean": 1.35,
+    "regime_kruskal_h": 1.846,
+    "regime_kruskal_p": 0.3974,
+    "excl_ceiling_importance_n": 96,
+    "excl_ceiling_gap_mean": 1.333
+  }
+}
