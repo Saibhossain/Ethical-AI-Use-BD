@@ -1,0 +1,16 @@
+Participant_ID,Participant_Profile,Organisation_Sector,Outsourcing_Exposure,T1_Outsourcing_Boundaries,T2_Distributed_Accountability,T3_Testing_Validation_Gaps,T4_Delivery_Resource_Pressure,T5_Practical_Governance_Controls,T6_Domain_Maturity_Asymmetry
+INT01,Software Developer,Outsourcing company,Outsourcing/Vendor,1,0,0,1,1,0
+INT02,Senior Software Engineer,Outsourcing company,Outsourcing/Vendor,1,1,0,0,1,0
+INT03,AI/ML Engineer,Product startup,Non-Outsourcing,0,0,1,1,1,0
+INT04,QA Lead,Outsourcing company,Outsourcing/Vendor,1,0,1,1,1,0
+INT05,Security Engineer,Bank/FinTech,Non-Outsourcing,0,0,1,0,1,1
+INT06,Technical Lead,Product startup,Non-Outsourcing,0,1,0,1,1,0
+INT07,Project Manager,Outsourcing company,Outsourcing/Vendor,1,1,0,0,1,0
+INT08,Software Architect,Telecommunications,Non-Outsourcing,1,1,0,0,1,0
+INT09,AI/ML Engineer,Health technology,Non-Outsourcing,0,1,0,0,1,1
+INT10,QA/Test Engineer,Product startup,Non-Outsourcing,0,0,1,0,1,0
+INT11,CTO/Technology Manager,Outsourcing company,Outsourcing/Vendor,1,1,0,1,1,0
+INT12,Data/ML Engineer,Enterprise IT,Non-Outsourcing,0,0,1,0,1,0
+INT13,Engineering Manager,Bank/FinTech,Non-Outsourcing,0,0,1,0,1,1
+INT14,Product Manager,Product startup,Non-Outsourcing,0,0,1,0,1,0
+INT15,DevOps/MLOps Engineer,Outsourcing company,Outsourcing/Vendor,1,0,1,0,1,0

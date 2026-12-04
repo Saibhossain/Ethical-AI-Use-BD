@@ -1,0 +1,42 @@
+# Analysis Configuration for Ethical AI Use in Bangladeshi Software Production Systems
+project:
+  title: "Ethical AI Use in Software Production Systems: An Empirical Investigation of Implementation Gaps, Organisational Responsibilities, and Outsourcing Constraints in the Bangladeshi Software Industry"
+  random_seed: 42
+
+paths:
+  raw_survey: "Dataset/rowdata/Survey_Raw.csv"
+  raw_interview: "Dataset/rowdata/Interview_Raw.csv"
+  results_dir: "Results"
+  inspection_dir: "Results/01_Data_Inspection"
+  cleaned_dir: "Results/02_Cleaned_Data"
+  qualitative_dir: "Results/03_Qualitative_Analysis"
+  mixed_methods_dir: "Results/04_Mixed_Methods_Integration"
+  figures_dir: "Results/05_Figures"
+  rq_dir: "Results/06_Research_Question_Analysis"
+  tables_dir: "Results/07_Tables"
+  manuscript_dir: "Results/08_Manuscript_Outputs"
+
+cleaning:
+  # Configurable cleaning decisions (awaiting researcher approval before execution)
+  repair_unquoted_commas_in_organisational_guidance: true
+  exclude_content_duplicates: true  # e.g., BD-S025 identical to BD-S010 on all 20 content fields
+  exclude_straight_liners: false    # Flagged for transparency, not auto-excluded unless approved
+  harmonise_categorical_regimes: true
+  harmonise_qualitative_org_size: false  # Keep Small/Medium/Large/Very large separate from numeric bands unless mapped
+  likert_min: 1
+  likert_max: 5
+  pseudonym_prefix_survey: "SURV"
+  pseudonym_prefix_interview: "INT"
+
+statistics:
+  alpha: 0.05
+  ci_level: 0.95
+  bootstrap_iterations: 5000
+  multiple_comparison_method: "holm"
+  min_subgroup_n: 10
+  normality_test: "shapiro"
+
+figures:
+  dpi: 300
+  formats: ["png", "pdf"]
+  style: "whitegrid"

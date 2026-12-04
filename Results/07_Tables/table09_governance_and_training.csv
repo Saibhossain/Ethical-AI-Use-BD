@@ -1,0 +1,19 @@
+Analysis,Organisation_Type,Category,Count,Row_N,Row_Pct,Chi2,df,p_value,Cramers_V
+Formal Policy/Training Presence (excl. Don't know),Enterprise/internal IT,Formal policy and/or training,39,46,84.78,36.452,2,1.21509e-08,0.598
+Formal Policy/Training Presence (excl. Don't know),Enterprise/internal IT,No formal policy/training,7,46,15.22,36.452,2,1.21509e-08,0.598
+Formal Policy/Training Presence (excl. Don't know),Outsourcing/vendor,Formal policy and/or training,9,32,28.12,36.452,2,1.21509e-08,0.598
+Formal Policy/Training Presence (excl. Don't know),Outsourcing/vendor,No formal policy/training,23,32,71.88,36.452,2,1.21509e-08,0.598
+Formal Policy/Training Presence (excl. Don't know),Product organisation,Formal policy and/or training,5,24,20.83,36.452,2,1.21509e-08,0.598
+Formal Policy/Training Presence (excl. Don't know),Product organisation,No formal policy/training,19,24,79.17,36.452,2,1.21509e-08,0.598
+AI Ethics Training Level,Enterprise/internal IT,No training,7,54,12.96,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Enterprise/internal IT,Occasional awareness session,27,54,50.0,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Enterprise/internal IT,Regular formal training,16,54,29.63,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Enterprise/internal IT,Self-learning only,4,54,7.41,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Outsourcing/vendor,No training,9,32,28.12,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Outsourcing/vendor,Occasional awareness session,11,32,34.38,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Outsourcing/vendor,Regular formal training,0,32,0.0,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Outsourcing/vendor,Self-learning only,12,32,37.5,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Product organisation,No training,4,26,15.38,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Product organisation,Occasional awareness session,9,26,34.62,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Product organisation,Regular formal training,0,26,0.0,36.12,6,2.61289e-06,0.402
+AI Ethics Training Level,Product organisation,Self-learning only,13,26,50.0,36.12,6,2.61289e-06,0.402

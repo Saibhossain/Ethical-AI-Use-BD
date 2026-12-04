@@ -1,0 +1,6 @@
+Dimension_Key,Dimension,Column,Valid_N,Mean,SD,CI95_Low,CI95_High,Median,IQR,Q25,Q75,Count_1,Count_2,Count_3,Count_4,Count_5,Pct_High_4_or_5,Pct_Low_1_or_2
+Privacy,Privacy & Data Protection,Importance_Privacy,114,4.588,0.577,4.482,4.693,5.0,1.0,4.0,5.0,0,0,5,37,72,95.61,0.0
+Fairness,Fairness & Non-Discrimination,Importance_Fairness,114,4.14,0.727,4.0,4.272,4.0,1.0,4.0,5.0,0,0,23,52,39,79.82,0.0
+Transparency,Transparency & Traceability,Importance_Transparency,114,4.272,0.779,4.123,4.412,4.0,1.0,4.0,5.0,0,0,23,37,54,79.82,0.0
+Accountability,Accountability & Human Oversight,Importance_Accountability,114,4.561,0.61,4.447,4.675,5.0,1.0,4.0,5.0,0,0,7,36,71,93.86,0.0
+Reliability_Security,"Reliability, Safety & Security",Importance_Reliability_Security,114,4.746,0.437,4.658,4.825,5.0,0.75,4.25,5.0,0,0,0,29,85,100.0,0.0

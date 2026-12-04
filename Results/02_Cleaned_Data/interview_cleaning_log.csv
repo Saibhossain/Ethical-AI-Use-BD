@@ -1,0 +1,16 @@
+Participant_ID,Original_Interview_ID,Action,Missing_Fields,PII_Removed,Notes
+INT01,SYN-I01,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT02,SYN-I02,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT03,SYN-I03,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT04,SYN-I04,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT05,SYN-I05,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT06,SYN-I06,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT07,SYN-I07,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT08,SYN-I08,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT09,SYN-I09,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT10,SYN-I10,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT11,SYN-I11,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT12,SYN-I12,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT13,SYN-I13,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT14,SYN-I14,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.
+INT15,SYN-I15,Retained_Pseudonymised,0,None detected,Original text preserved verbatim; SYN- prefix and *_Synthetic column caveat documented.

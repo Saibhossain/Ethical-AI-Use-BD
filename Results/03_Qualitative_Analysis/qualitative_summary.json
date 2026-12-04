@@ -1,0 +1,63 @@
+{
+  "n_interviews": 15,
+  "n_outsourcing": 6,
+  "n_codes": 43,
+  "n_themes": 6,
+  "themes": [
+    {
+      "Theme_ID": "T1_Outsourcing_Boundaries",
+      "Theme_Name": "Outsourcing Boundaries, Limited Context & Contractual Constraints",
+      "Coding_Type": "Deductive + Inductive",
+      "Interview_Count": 7,
+      "Outsourcing_Participant_Count": 6,
+      "Participants": "INT01, INT02, INT04, INT07, INT08, INT11, INT15",
+      "Related_RQs": "RQ3, RQ4"
+    },
+    {
+      "Theme_ID": "T2_Distributed_Accountability",
+      "Theme_Name": "Distributed Responsibility & Unclear Organisational Ownership",
+      "Coding_Type": "Deductive",
+      "Interview_Count": 6,
+      "Outsourcing_Participant_Count": 3,
+      "Participants": "INT02, INT06, INT07, INT08, INT09, INT11",
+      "Related_RQs": "RQ2, RQ4"
+    },
+    {
+      "Theme_ID": "T3_Testing_Validation_Gaps",
+      "Theme_Name": "AI-Specific Validation, Fairness, Provenance & Monitoring Gaps",
+      "Coding_Type": "Deductive + Inductive",
+      "Interview_Count": 8,
+      "Outsourcing_Participant_Count": 2,
+      "Participants": "INT03, INT04, INT05, INT10, INT12, INT13, INT14, INT15",
+      "Related_RQs": "RQ2, RQ3"
+    },
+    {
+      "Theme_ID": "T4_Delivery_Resource_Pressure",
+      "Theme_Name": "Delivery Pressure, Resource Constraints & Training Deficits",
+      "Coding_Type": "Deductive",
+      "Interview_Count": 5,
+      "Outsourcing_Participant_Count": 3,
+      "Participants": "INT01, INT03, INT04, INT06, INT11",
+      "Related_RQs": "RQ3"
+    },
+    {
+      "Theme_ID": "T5_Practical_Governance_Controls",
+      "Theme_Name": "Pragmatic, Lightweight & Contractual Governance Measures",
+      "Coding_Type": "Inductive + Deductive",
+      "Interview_Count": 15,
+      "Outsourcing_Participant_Count": 6,
+      "Participants": "INT01, INT02, INT03, INT04, INT05, INT06, INT07, INT08, INT09, INT10, INT11, INT12, INT13, INT14, INT15",
+      "Related_RQs": "RQ5"
+    },
+    {
+      "Theme_ID": "T6_Domain_Maturity_Asymmetry",
+      "Theme_Name": "Regulated-Domain Asymmetry & Minority/Contrasting Perspectives",
+      "Coding_Type": "Inductive",
+      "Interview_Count": 3,
+      "Outsourcing_Participant_Count": 0,
+      "Participants": "INT05, INT09, INT13",
+      "Related_RQs": "RQ1, RQ2, RQ3"
+    }
+  ],
+  "provenance_caveat": "Interview_Raw.csv uses IDs SYN-I01..SYN-I15 and columns Illustrative_Insight_Synthetic / Recommendation_Synthetic (1-sentence summaries). All quotes are preserved verbatim from the file without fabrication."
+}

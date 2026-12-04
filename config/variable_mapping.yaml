@@ -1,0 +1,117 @@
+# Variable Mapping derived directly from Dataset/rowdata/Survey_Raw.csv and Interview_Raw.csv
+# Original column names are preserved; harmonised analysis variables are created separately during cleaning.
+
+survey:
+  id_column: "Response_ID"
+  demographics:
+    - "Role"
+    - "Experience"
+    - "Organisation_sector"
+    - "Organisation_size"
+    - "Organisation_type"
+  ai_adoption:
+    - "AI_use_frequency"
+    - "AI_use_context"
+  ethical_dimensions:
+    Privacy:
+      importance: "Importance_Privacy"
+      implementation: "Implementation_Privacy"
+      label: "Privacy & Data Protection"
+    Fairness:
+      importance: "Importance_Fairness"
+      implementation: "Implementation_Fairness"
+      label: "Fairness & Non-Discrimination"
+    Transparency:
+      importance: "Importance_Transparency"
+      implementation: "Implementation_Transparency"
+      label: "Transparency & Traceability"
+    Accountability:
+      importance: "Importance_Accountability"
+      implementation: "Implementation_Accountability"
+      label: "Accountability & Human Oversight"
+    Reliability_Security:
+      importance: "Importance_Reliability_Security"
+      implementation: "Implementation_Reliability_Security"
+      label: "Reliability, Safety & Security"
+  governance_and_barriers:
+    - "Main_barrier"
+    - "Organisational_guidance"
+    - "AI_ethics_training"
+  absent_constructs:
+    - "Consent status (no column present in raw CSV)"
+    - "Eligibility screening (no column present in raw CSV)"
+    - "Completion timestamp / duration (no column present in raw CSV)"
+    - "Specific AI tools used (no column present in raw CSV)"
+    - "Role-specific responsibility allocation matrix (no column present in raw CSV)"
+    - "Free-text open-ended comments (no column present in raw CSV)"
+    - "Direct client-requirement access indicator (no column present in raw CSV)"
+
+  harmonisation_maps:
+    Role:
+      "Software Developer / Software Engineer": "Software Developer / Engineer"
+      "Software Developer": "Software Developer / Engineer"
+      "QA / Software Testing Engineer": "QA / Software Testing Engineer"
+      "QA/Test Engineer": "QA / Software Testing Engineer"
+      "Project Manager / Product Manager": "Project / Product Manager"
+      "Project Manager": "Project / Product Manager"
+      "Software Architect / Technical Lead": "Software Architect / Technical Lead"
+      "Software Architect": "Software Architect / Technical Lead"
+      "Technical Lead": "Software Architect / Technical Lead"
+      "CTO / Technology Manager / Senior Management": "CTO / Technology Manager / Senior Management"
+      "CTO / Technology Manager": "CTO / Technology Manager / Senior Management"
+      "Cybersecurity Engineer": "Cybersecurity / Security Engineer"
+      "Security Engineer": "Cybersecurity / Security Engineer"
+      "AI/ML Engineer": "AI/ML Engineer"
+    Organisation_sector:
+      "IT services / outsourcing company": "IT Services / Outsourcing"
+      "Software outsourcing/export company": "IT Services / Outsourcing"
+      "FinTech / Banking": "FinTech / Banking"
+      "Bank/FinTech": "FinTech / Banking"
+      "Government / Public-sector IT": "Government / Public-Sector IT"
+      "E-commerce / Retail technology": "E-commerce / Retail Technology"
+      "Telecom / Technology company": "Telecom / Technology"
+      "Telecommunications": "Telecom / Technology"
+      "Healthcare technology": "Healthcare Technology"
+      "Healthcare/health technology": "Healthcare Technology"
+      "Startup": "Startup"
+      "Software development company": "Software Development / Product"
+      "Domestic software product company": "Software Development / Product"
+      "Enterprise IT/other": "Enterprise IT / Other"
+    Organisational_guidance:
+      "No": "No formal guidance"
+      "No formal guidance": "No formal guidance"
+      "No known policy": "No formal guidance"
+      "Informal team guidance": "Informal team guidance"
+      "Yes, formal policies only": "Formal policies only"
+      "Formal policies only": "Formal policies only"
+      "Formal written policy": "Formal policies only"
+      "Yes, training only": "Training only"
+      "Training only": "Training only"
+      "Yes, both formal policies and training": "Both formal policies and training"
+      "Both formal policies and training": "Both formal policies and training"
+      "I do not know": "Don't know"
+    AI_use_context_broad:
+      "AI-assisted development": "AI-assisted development"
+      "AI-enabled product development": "AI-enabled product development"
+      "Both AI-assisted and AI-enabled product development": "Both AI-assisted and AI-enabled product development"
+      "Code generation and programming assistance": "AI-assisted development (SDLC stage specified)"
+      "Software testing and quality assurance": "AI-assisted development (SDLC stage specified)"
+      "Cybersecurity and vulnerability analysis": "AI-assisted development (SDLC stage specified)"
+      "Requirements analysis and documentation": "AI-assisted development (SDLC stage specified)"
+      "Debugging and code review": "AI-assisted development (SDLC stage specified)"
+      "Software design and architecture": "AI-assisted development (SDLC stage specified)"
+
+interview:
+  id_column: "Interview_ID"
+  columns:
+    - "Interview_ID"
+    - "Participant_Profile"
+    - "Organisation_Sector"
+    - "Primary_Theme"
+    - "Secondary_Theme"
+    - "Illustrative_Insight_Synthetic"
+    - "Recommendation_Synthetic"
+  absent_constructs:
+    - "Full verbatim interview transcripts (file contains 1-sentence summaries labeled *_Synthetic and SYN-I01..SYN-I15)"
+    - "Years of experience (no column present)"
+    - "Consent status / interview date / duration (no column present)"

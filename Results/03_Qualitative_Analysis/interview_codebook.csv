@@ -1,0 +1,44 @@
+Code,Category,Coding_Approach,Definition,Interview_Count,Participants
+distributed_accountability,Accountability & Governance,Deductive,Diffusion of ethical responsibility across organisational boundaries.,1,INT02
+individual_discretion_governance,Accountability & Governance,Inductive,Reliance on individual developer judgement in the absence of formal AI policies.,1,INT06
+informal_governance,Accountability & Governance,Deductive,Absence of formal organisational AI policies and team review procedures.,1,INT06
+legacy_security_review_limits,Domain Maturity & Technical Gaps,Inductive,Existing enterprise security reviews do not fully capture AI-specific data or model risks.,1,INT05
+sensitive_domain_accountability,Domain Maturity & Technical Gaps,Inductive,Heightened accountability norms in sensitive domains such as healthcare.,1,INT09
+security_privacy_over_fairness_maturity,Domain Maturity & Technical Gaps,Inductive,Asymmetric maturity where security/privacy controls outpace fairness governance.,1,INT13
+ai_specific_privacy_risks,Ethical Dimensions,Deductive,Data privacy and confidentiality exposures specific to AI pipelines.,1,INT05
+clinical_human_oversight,Ethical Dimensions,Deductive,Requirement for domain-expert human review of AI outputs in safety-critical settings.,1,INT09
+user_facing_ai_opacity,Ethical Dimensions,Deductive,End users unable to recognise when AI influences a product decision.,1,INT14
+delivery_pressure,Organisational Pressures,Deductive,Client or project deadlines crowd out ethical verification and AI-specific testing.,2,"INT01, INT04"
+small_team_resource_constraints,Organisational Pressures,Deductive,Lack of dedicated personnel or budget for fairness and explainability evaluation.,1,INT03
+training_gaps,Organisational Pressures,Deductive,Insufficient staff training on responsible AI development.,1,INT06
+deadline_resource_ethics_tradeoff,Organisational Pressures,Deductive,"Management trade-offs balancing client deadlines, budget, and responsible AI.",1,INT11
+management_prioritisation,Organisational Pressures,Deductive,Leadership prioritisation of commercial delivery over ethical governance.,1,INT11
+incomplete_product_context,Outsourcing Constraints,Deductive,Vendor developers implement assigned tasks without visibility into full product purpose or downstream use.,1,INT01
+client_vendor_decision_split,Outsourcing Constraints,Deductive,Separation between client product decision-making and vendor technical implementation.,1,INT02
+narrow_contractual_scope,Outsourcing Constraints,Deductive,Contracts specifying narrow delivery scope that excludes ethical verification.,1,INT07
+multi_vendor_ownership_ambiguity,Outsourcing Constraints,Inductive,Difficulty identifying decision ownership when multiple vendors contribute to an AI system.,1,INT08
+no_client_production_monitoring_access,Outsourcing Constraints,Inductive,Vendor DevOps/MLOps teams lacking access to client production monitoring systems.,1,INT15
+ethical_requirements_in_specs,Practical Measures,Inductive,Embedding ethical requirements and escalation contacts directly into project specifications.,1,INT01
+client_vendor_role_definition,Practical Measures,Inductive,Explicit contractual or operational delineation of client vs vendor ethical duties.,1,INT02
+lightweight_risk_checklists,Practical Measures,Inductive,"Proportionate, low-overhead risk-based validation checklists for small teams.",1,INT03
+ai_qa_acceptance_criteria,Practical Measures,Inductive,Adding AI-specific test cases into standard QA acceptance criteria.,1,INT04
+extend_security_reviews,Practical Measures,Inductive,Extending existing security review gates to cover AI data and model risks.,1,INT05
+team_policies_and_reviews,Practical Measures,Inductive,Establishing practical AI-use policies and team-level review workflows.,1,INT06
+contractual_ethical_clauses,Practical Measures,Inductive,Including ethical review responsibilities explicitly in client-vendor contracts.,1,INT07
+decision_record_keeping,Practical Measures,Inductive,Maintaining shared responsibility and decision records across vendors.,1,INT08
+documented_override_procedures,Practical Measures,Inductive,Requiring human validation and documented override procedures.,1,INT09
+reusable_ai_testing_templates,Practical Measures,Inductive,Creating reusable AI testing templates for QA engineers.,1,INT10
+designated_rai_owner,Practical Measures,Inductive,Assigning a named responsible-AI owner and minimum review thresholds.,1,INT11
+dataset_version_tracking,Practical Measures,Inductive,Maintaining dataset provenance and version records.,1,INT12
+fairness_approval_gate,Practical Measures,Inductive,Embedding fairness review into formal model approval procedures.,1,INT13
+transparency_and_feedback_channels,Practical Measures,Inductive,Providing understandable user explanations and feedback mechanisms.,1,INT14
+monitoring_and_escalation_agreements,Practical Measures,Inductive,Agreeing on monitoring access and incident escalation protocols with clients.,1,INT15
+fairness_explainability_validation_gap,Validation & Technical Gaps,Deductive,Absence of systematic fairness and explainability checks during model development.,1,INT03
+functional_only_acceptance_criteria,Validation & Technical Gaps,Inductive,QA acceptance criteria narrowly scoped to functional correctness rather than AI ethics.,1,INT04
+ai_testing_neglect,Validation & Technical Gaps,Deductive,Deprioritisation of AI-specific testing in software QA.,1,INT04
+cross_vendor_traceability,Validation & Technical Gaps,Deductive,Lack of traceability of AI decisions across multi-vendor environments.,1,INT08
+conventional_manual_testing,Validation & Technical Gaps,Inductive,Dependence on conventional manual/functional testing rather than AI validation.,1,INT10
+lack_of_ai_validation_tools,Validation & Technical Gaps,Deductive,Absence of specialised tools or templates for AI ethical validation.,1,INT10
+incomplete_data_provenance,Validation & Technical Gaps,Inductive,Missing dataset provenance records impairing explainability.,1,INT12
+explainability_documentation_gap,Validation & Technical Gaps,Deductive,Insufficient documentation to explain model behaviour.,1,INT12
+post_deployment_visibility_gap,Validation & Technical Gaps,Deductive,Lack of visibility into live AI behaviour and incidents post-deployment.,1,INT15

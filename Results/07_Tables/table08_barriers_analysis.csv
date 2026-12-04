@@ -1,0 +1,13 @@
+Barrier_Category,Count,Valid_N,Percentage,Raw_Labels_Included
+Delivery pressure & tight deadlines,25,114,21.93,Project deadlines and delivery pressure (n=23); Tight deadlines (n=1); Delivery pressure (n=1)
+Difficulty evaluating AI outputs / testing,15,114,13.16,Difficulty evaluating AI-generated outputs (n=13); Lack of suitable testing tools (n=1); Manual testing dependency (n=1)
+"Data privacy, security & confidentiality",14,114,12.28,Data privacy and security concerns (n=11); Confidentiality restrictions (n=2); Sensitive data access (n=1)
+Lack of technical expertise,11,114,9.65,Lack of technical knowledge or expertise (n=11)
+Financial & resource constraints,10,114,8.77,Financial or resource constraints (n=9); Limited budget (n=1)
+Lack of organisational AI policies,10,114,8.77,Lack of organisational AI policies or guidelines (n=10)
+Unclear accountability & ownership,8,114,7.02,Unclear accountability and responsibility (n=6); Unclear responsibility (n=1); Unclear client-vendor ownership (n=1)
+Lack of employee training,7,114,6.14,Lack of employee training (n=6); Lack of training (n=1)
+Lack of management support / prioritisation,7,114,6.14,Lack of management support (n=6); Management prioritisation (n=1)
+Limited employee AI ethics awareness,4,114,3.51,Limited awareness of AI ethics among employees (n=4)
+Client requirements & limited context,2,114,1.75,Limited client context (n=1); Client requirements (n=1)
+Limited representative data,1,114,0.88,Limited representative data (n=1)

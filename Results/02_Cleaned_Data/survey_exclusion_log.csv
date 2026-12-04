@@ -1,0 +1,2 @@
+Stage,Response_ID,Action,Reason,Original_Row_Number
+Duplicate_Content_Check,BD-S025,Excluded,100% identical across all 20 content columns to BD-S010,26

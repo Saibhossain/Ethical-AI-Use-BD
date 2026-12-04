@@ -1,0 +1,144 @@
+{
+  "survey": {
+    "file_path": "Dataset/rowdata/Survey_Raw.csv",
+    "sha256": "59bb1e7fd2cc612d042b786c5d5852d7306f69f51e6d2881655cc64d9df40222",
+    "raw_total_lines_including_header": 116,
+    "data_rows": 115,
+    "columns": 21,
+    "field_count_distribution": {
+      "21": 79,
+      "22": 36
+    },
+    "malformed_row_count": 36,
+    "malformed_rows_sample": [
+      {
+        "line_number": 29,
+        "response_id": "BD-S028",
+        "raw_field_count": 22,
+        "expected_field_count": 21,
+        "cause": "Unquoted comma inside Organisational_guidance",
+        "raw_split_fragments": [
+          "Yes",
+          " training only"
+        ],
+        "reconstructed_value": "Yes, training only"
+      },
+      {
+        "line_number": 32,
+        "response_id": "BD-S031",
+        "raw_field_count": 22,
+        "expected_field_count": 21,
+        "cause": "Unquoted comma inside Organisational_guidance",
+        "raw_split_fragments": [
+          "Yes",
+          " formal policies only"
+        ],
+        "reconstructed_value": "Yes, formal policies only"
+      },
+      {
+        "line_number": 33,
+        "response_id": "BD-S032",
+        "raw_field_count": 22,
+        "expected_field_count": 21,
+        "cause": "Unquoted comma inside Organisational_guidance",
+        "raw_split_fragments": [
+          "Yes",
+          " both formal policies and training"
+        ],
+        "reconstructed_value": "Yes, both formal policies and training"
+      },
+      {
+        "line_number": 34,
+        "response_id": "BD-S033",
+        "raw_field_count": 22,
+        "expected_field_count": 21,
+        "cause": "Unquoted comma inside Organisational_guidance",
+        "raw_split_fragments": [
+          "Yes",
+          " formal policies only"
+        ],
+        "reconstructed_value": "Yes, formal policies only"
+      },
+      {
+        "line_number": 38,
+        "response_id": "BD-S037",
+        "raw_field_count": 22,
+        "expected_field_count": 21,
+        "cause": "Unquoted comma inside Organisational_guidance",
+        "raw_split_fragments": [
+          "Yes",
+          " formal policies only"
+        ],
+        "reconstructed_value": "Yes, formal policies only"
+      }
+    ],
+    "all_malformed_match_unquoted_comma_guidance": true,
+    "exact_duplicate_rows": 0,
+    "content_duplicate_rows_excluding_id": 1,
+    "content_duplicate_response_ids": [
+      "BD-S010",
+      "BD-S025"
+    ],
+    "total_missing_cells": 0,
+    "invalid_likert_counts": {
+      "Importance_Privacy": 0,
+      "Importance_Fairness": 0,
+      "Importance_Transparency": 0,
+      "Importance_Accountability": 0,
+      "Importance_Reliability_Security": 0,
+      "Implementation_Privacy": 0,
+      "Implementation_Fairness": 0,
+      "Implementation_Transparency": 0,
+      "Implementation_Accountability": 0,
+      "Implementation_Reliability_Security": 0
+    },
+    "straight_lining": {
+      "all_10_likert_identical": 0,
+      "all_5_importance_identical": 18,
+      "all_5_importance_equal_5": 17,
+      "all_5_implementation_identical": 5
+    },
+    "consent_or_eligibility_columns_present": false,
+    "timestamp_or_duration_columns_present": false,
+    "free_text_columns_present": false,
+    "pii_pattern_hits": {},
+    "coding_regimes": {
+      "regime_1_BD-S001_to_BD-S025": {
+        "row_range": "BD-S001..BD-S025",
+        "n": 25,
+        "characteristics": "Shorter role names; 15 rows use SDLC-stage labels in AI_use_context; un-prefixed Organisational_guidance labels; numeric Organisation_size; contains content-duplicate pair BD-S010/BD-S025."
+      },
+      "regime_2_BD-S026_to_BD-S100": {
+        "row_range": "BD-S026..BD-S100",
+        "n": 75,
+        "characteristics": "Longer role names; 3 broad AI_use_context labels; 'Yes, ...' Organisational_guidance labels with unquoted commas in 36 rows; numeric Organisation_size (1-10 to >500)."
+      },
+      "regime_3_BD-S101_to_BD-S115": {
+        "row_range": "BD-S101..BD-S115",
+        "n": 15,
+        "characteristics": "Shorter role names; different Experience bands (<2, 2-5, 3-5, 6-10, >10); qualitative Organisation_size (Small, Medium, Large, Very large); distinct Organisational_guidance labels (Informal team guidance, Formal written policy, No known policy); shorter Main_barrier labels."
+      }
+    }
+  },
+  "interview": {
+    "file_path": "Dataset/rowdata/Interview_Raw.csv",
+    "sha256": "7cb46ff5dfabe2ca7da8a3335fb0c15b908fe31097da6d37977ebedde034bb06",
+    "raw_total_lines_including_header": 16,
+    "data_rows": 15,
+    "columns": 7,
+    "field_count_distribution": {
+      "7": 15
+    },
+    "malformed_row_count": 0,
+    "exact_duplicate_rows": 0,
+    "content_duplicate_rows_excluding_id": 0,
+    "total_missing_cells": 0,
+    "synthetic_id_prefix_count": 15,
+    "synthetic_column_names": [
+      "Illustrative_Insight_Synthetic",
+      "Recommendation_Synthetic"
+    ],
+    "consent_or_eligibility_columns_present": false,
+    "pii_pattern_hits": {}
+  }
+}

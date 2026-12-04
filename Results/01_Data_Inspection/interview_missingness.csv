@@ -1,0 +1,8 @@
+column,total_rows,non_missing_count,missing_count,missing_pct
+Interview_ID,15,15,0,0.0
+Participant_Profile,15,15,0,0.0
+Organisation_Sector,15,15,0,0.0
+Primary_Theme,15,15,0,0.0
+Secondary_Theme,15,15,0,0.0
+Illustrative_Insight_Synthetic,15,15,0,0.0
+Recommendation_Synthetic,15,15,0,0.0
