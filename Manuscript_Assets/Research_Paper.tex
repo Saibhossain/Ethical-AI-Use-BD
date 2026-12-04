@@ -1,0 +1,711 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[a4paper,top=0.8in,bottom=0.8in,left=0.75in,right=0.75in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{xcolor}
+\definecolor{NavyAccent}{HTML}{1F4E79}
+\definecolor{SlateText}{HTML}{1E293B}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyAccent,urlcolor=NavyAccent,citecolor=NavyAccent,pdfborder={0 0 0}]{hyperref}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{}{0em}{}[\vspace{2pt}\hrule height 0.6pt]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} Ethical AI in Software Production: Bangladesh Empirical Study}
+\fancyhead[R]{\footnotesize\color{gray} Manuscript}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries\color{NavyAccent} Ethical AI in Software Production: An Empirical Study of Organisational Governance and Implementation Gaps in Bangladesh \par}
+\vspace{10pt}
+{\small \textbf{Authors:} [AUTHOR NAMES AND AFFILIATIONS --- AUTHOR TO CONFIRM] \par}\vspace{2pt}
+{\small \textbf{Corresponding Author:} [AUTHOR TO CONFIRM] \par}\vspace{2pt}
+{\small \textbf{Recommended Precision Subtitle (Optional for Survey-Only Submission):} \textit{Ethical AI in Software Production: A Practitioner Survey of Organisational Governance, Training, and Implementation Gaps in Bangladesh} \par}\vspace{2pt}
+\end{center}
+\vspace{4pt}\hrule\vspace{10pt}
+\section*{1. Abstract}
+\addcontentsline{toc}{section}{1. Abstract}
+{\small\noindent \textbf{Background:} Artificial intelligence (AI) has become embedded across modern software engineering, spanning both AI-assisted software development (e.g., code generation, testing, and debugging) and AI-enabled software products (e.g., chatbots, recommendation engines, and predictive systems). Although global institutions and software engineering researchers have articulated principles for responsible AI, empirical evidence on how software practitioners operationalise these principles inside emerging-market and outsourcing-intensive software industries remains scarce.\par}\vspace{4pt}
+{\small\noindent \textbf{Objective:} This study investigates the gap between the perceived importance of ethical AI practices and their reported organisational implementation in Bangladesh's software production sector, examining how formal organisational governance, AI ethics training, organisational structure, and operational barriers relate to reported implementation gaps across five core ethical dimensions: privacy and data protection, fairness and non-discrimination, transparency and traceability, accountability and human oversight, and reliability, safety and security.\par}\vspace{4pt}
+{\small\noindent \textbf{Method:} Following a planned sequential explanatory mixed-methods protocol, we conducted a cross-sectional practitioner survey (\textit{N} = 115 raw responses; \textit{n} = 114 valid after deterministic CSV repair and exclusion of one exact content duplicate). A pre-execution data provenance audit revealed that the accompanying qualitative dataset (\texttt{\small Interview\_\allowbreak{}Raw.csv}, 15 records prefixed \texttt{\small SYN-I01}--\texttt{\small SYN-I15} with columns labelled \texttt{\small *\_\allowbreak{}Synthetic}) comprised one-sentence illustrative summaries rather than genuine human participant transcripts; accordingly, those records were quarantined from empirical inference, and the empirical claims of this paper rest strictly on the quantitative survey (\textit{n} = 114), evaluated via paired Wilcoxon signed-rank tests with Holm--Bonferroni correction, Kruskal--Wallis and Mann--Whitney tests, Spearman rank correlations, chi-square analyses, and multivariable HC3-robust ordinary least squares (OLS) regression (\textit{n} = 102).\par}\vspace{4pt}
+{\small\noindent \textbf{Results:} Respondents reported high AI usage (73.68\% using AI daily or several times weekly) and strong endorsement of all five ethical dimensions (composite importance \textit{M} = 4.461, SD = 0.388, Med = 4.40 on a 1--5 scale). However, reported organisational implementation trailed significantly (\textit{M} = 3.111, SD = 0.634, Med = 3.00), producing a large overall implementation gap (\textit{M} = 1.351, 95\% CI [1.233, 1.470], Med = 1.40, Wilcoxon \textit{W} = 15.5, \textit{p} = 8.83e-20, matched-pairs rank-biserial $r_{\mathrm{rb}}$ = 0.995, 95.61\% of respondents exhibiting a positive gap). Dimension-level gaps were widest for \textit{Accountability and Human Oversight} (\textit{M} = 1.588, $r_{\mathrm{rb}}$ = 0.991) and \textit{Fairness and Non-Discrimination} (\textit{M} = 1.518, $r_{\mathrm{rb}}$ = 0.983), followed by \textit{Transparency and Traceability} (\textit{M} = 1.360, $r_{\mathrm{rb}}$ = 0.944), \textit{Privacy and Data Protection} (\textit{M} = 1.289, $r_{\mathrm{rb}}$ = 0.949), and \textit{Reliability, Safety and Security} (\textit{M} = 1.000, $r_{\mathrm{rb}}$ = 0.969; all $p_{\mathrm{Holm}}$ $\le$ 2.05e-16). Organisations with formal AI policies and/or training (\textit{n} = 54) exhibited substantially smaller gaps (\textit{M} = 0.985 vs 1.668, Mann--Whitney \textit{U} = 522.0, $p_{\mathrm{Holm}}$ = 4.31e-07, $|r_{\mathrm{rb}}|$ = 0.613). Structured AI ethics training showed a strong monotonic association with implementation (Spearman $\rho$ = 0.562, \textit{p} = 8.03e-11; Kruskal--Wallis \textit{H} = 42.257, $p_{\mathrm{Holm}}$ = 2.83e-08, $\varepsilon^2$ = 0.357), whereas self-learning alone (\textit{M} = 2.673) did not outperform no training (\textit{M} = 2.790). Enterprise/internal IT organisations (\textit{n} = 54, gap \textit{M} = 1.070, 84.78\% formal guidance, 29.63\% regular training) reported significantly smaller gaps than both outsourcing/vendor firms (\textit{n} = 32, \textit{M} = 1.519, 28.12\% formal guidance, 0.00\% regular training; $p_{\mathrm{Holm}}$ = 0.00225) and product organisations (\textit{n} = 26, \textit{M} = 1.669, 20.83\% formal guidance, 0.00\% regular training; $p_{\mathrm{Holm}}$ = 0.00050). By contrast, professional role (\textit{n} = 114), experience (\textit{n} = 99), and AI-use context (AI-assisted vs AI-enabled product vs Both, \textit{n} = 100) were non-significant after Holm correction. Delivery pressure and tight deadlines (21.93\%, \textit{n} = 25), difficulty evaluating AI outputs (13.16\%, \textit{n} = 15), and data privacy/security concerns (12.28\%, \textit{n} = 14) were the leading barriers; respondents citing delivery pressure or financial/resource constraints (\textit{n} = 35) reported larger bivariate gaps (\textit{M} = 1.594 vs 1.243, \textit{U} = 1827.0, \textit{p} = 0.0061, $r_{\mathrm{rb}}$ = 0.322), though this attenuated in multivariable regression (\textit{p} = 0.127).\par}\vspace{4pt}
+{\small\noindent \textbf{Conclusions and Practical Implications:} In Bangladesh's software industry, the disconnect between ethical aspiration and operational reality is structured primarily by organisational governance, structured training, and organisational scale/type rather than individual practitioner role or AI-use context. Closing these gaps---particularly in outsourcing vendors and domestic product organisations---requires transitioning from ad-hoc individual self-learning to formalised, lightweight organisational policies, structured training programmes, and explicit client--vendor accountability mechanisms verified through future empirical interviews and workflow audits.\par}\vspace{4pt}
+\vspace{4pt}
+{\small\noindent\textbf{Keywords:} Responsible AI; AI ethics in software engineering; principles-to-practice gap; organisational AI governance; AI-assisted software development; software outsourcing; empirical software engineering.\par}\vspace{6pt}
+\vspace{4pt}
+\section*{3. Introduction}
+\addcontentsline{toc}{section}{3. Introduction}
+Artificial intelligence (AI) has rapidly transitioned from a specialised research capability into an everyday component of commercial software production. Across the software development lifecycle (SDLC), organisations increasingly rely on AI in two distinct but intersecting capacities: \textbf{AI-assisted software development}, wherein developers, testers, and architects deploy generative coding assistants, automated test generators, debugging aids, and documentation agents to accelerate delivery; and \textbf{AI-enabled software products}, wherein engineering teams build and operate machine learning (ML) models, chatbots, recommendation engines, and decision-support features inside end-user applications. While both contexts promise substantial productivity and capability gains, they also introduce distinct socio-technical and engineering risks---including insecure or unverified generated code, unintended exposure of confidential source code or client data to third-party model providers, algorithmic bias, opaque decision logic, and diffused human accountability when automated components fail in production (Pearce et al., 2022; Perry et al., 2023; Widder \& Nafus, 2023; Pant et al., 2024a).
+
+Over the past decade, governments, standards bodies, and technology firms have converged around high-level ethical AI principles---most notably privacy and data protection, fairness and non-discrimination, transparency and explainability, accountability and human oversight, and reliability, safety and security (Floridi et al., 2018; Jobin et al., 2019; National Institute of Standards and Technology [NIST], 2023; ISO/IEC, 2023). Yet an expanding empirical literature warns that endorsing ethical principles does not automatically translate into routine software engineering practice (Mittelstadt, 2019; Morley et al., 2020; Schiff et al., 2021). Translating abstract values into verifiable engineering workflows requires concrete organisational mechanisms---written policies, role-specific training, testing templates, review gates, and designated risk ownership---that compete directly with commercial delivery schedules and engineering budgets (Vakkuri et al., 2020; Rakova et al., 2021; Lu et al., 2024).
+
+This distinction between \textit{perceived ethical importance} and \textit{operational organisational implementation} is especially consequential in emerging software economies that participate heavily in global software supply chains. Bangladesh represents a compelling empirical setting: its software and IT-enabled services (ITES) sector spans large domestic enterprises (such as banking, telecommunications, and public-sector IT), export-oriented outsourcing and vendor firms serving international clients, and domestic software product companies and startups (Begum et al., 2008; Chakraborty et al., 2024). Prior empirical research on software engineering in Bangladesh has documented persistent tensions around formal process maturity, quality standards adoption, and client--vendor requirements communication (Begum et al., 2008; Chakraborty et al., 2024; Tjia, 2003). However, quantitative empirical evidence examining how practitioners in Bangladesh perceive ethical AI risks, how widely their organisations implement ethical safeguards, and how governance, training, and organisational structure (including outsourcing versus product and enterprise settings) shape these practices remains scarce.
+
+To address this gap, this study investigates five research questions (\textbf{RQ1--RQ5}) and tests five corresponding hypotheses (\textbf{H1--H5}) using a cross-sectional survey of \textit{n} = 114 valid software professionals across Bangladesh (\textit{N} = 115 raw responses prior to deduplication), spanning seven professional role groups and three primary organisational archetypes (enterprise/internal IT, outsourcing/vendor firms, and product organisations). Crucially, although the overarching research protocol envisaged a sequential explanatory mixed-methods study incorporating follow-up interviews (\textit{n} = 20--30) and artifact inspections, an explicit pre-analysis provenance audit identified that the available qualitative file (\texttt{\small Interview\_\allowbreak{}Raw.csv}) contained 15 synthetic one-sentence summary records (\texttt{\small SYN-I01}--\texttt{\small SYN-I15}, columns suffixed \texttt{\small *\_\allowbreak{}Synthetic}) rather than verbatim human participant transcripts. In strict adherence to empirical integrity standards, those synthetic records are quarantined from all empirical claims; the empirical evidence reported here derives exclusively from the verified practitioner survey, while qualitative mechanisms from prior literature are framed transparently as testable propositions for future fieldwork.
+
+This study makes three concrete contributions:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Empirical quantification of ethical AI implementation gaps:} It provides verified, dimension-level estimates of perceived importance, reported organisational implementation, and paired implementation gaps across five ethical dimensions in Bangladesh's software production sector, confirming large positive deficits across all dimensions ($p_{\mathrm{Holm}}$ $\le$ 2.05e-16, $r_{\mathrm{rb}}$ = 0.944--0.991) and showing that accountability and fairness exhibit the widest gaps.
+\item \textbf{Organisational versus individual determinants:} It demonstrates that formal organisational guidance ($|r_{\mathrm{rb}}|$ = 0.613), structured AI ethics training ($\varepsilon^2$ = 0.357 on implementation), organisational type ($\varepsilon^2$ = 0.156), and organisational size ($\varepsilon^2$ = 0.151) strongly differentiate implementation gaps, whereas individual professional role, experience, and AI-use context (AI-assisted vs AI-enabled product) do not---and further uncovers a nuanced pattern in which both outsourcing/vendor and domestic product organisations lag enterprise IT sharply.
+\item \textbf{Evidence-grounded organisational and policy implications:} It translates these findings into proportionate, context-sensitive recommendations for practitioners, managers, outsourcing vendors, product firms, educators, and policymakers, explicitly distinguishing survey-supported inferences from propositions requiring follow-up qualitative and interventional research.
+\end{enumerate}
+The remainder of the paper is organised as follows. Section 4 reviews the literature on ethical AI principles, responsible AI in software engineering, AI-assisted versus AI-enabled risks, organisational governance and training, and software outsourcing in developing economies. Sections 5 and 6 formulate the research questions and hypotheses. Section 7 details the research methodology, data-cleaning audit trail, provenance quarantine, and statistical procedures. Section 8 presents the verified quantitative results, hypothesis tests, multivariable models, and sensitivity checks. Section 9 documents the mixed-methods provenance audit and outlines testable explanatory propositions for future fieldwork. Sections 10 through 15 discuss theoretical and practical implications, research contributions, limitations and threats to validity, future research directions, and conclusions, followed by Declarations (Section 16) and References (Section 17).
+
+\vspace{4pt}
+\section*{4. Background and Related Work}
+\addcontentsline{toc}{section}{4. Background and Related Work}
+\subsection*{4.1 Ethical AI Principles and the Principles-to-Practice Gap}
+The global proliferation of AI ethics frameworks has produced broad conceptual consensus around core normative values. In an influential synthesis of 84 ethical AI guidelines, Jobin et al. (2019) observed convergence around transparency, justice and fairness, non-maleficence, responsibility, and privacy, while simultaneously noting deep divergence in how those principles are interpreted and operationalised. Floridi et al. (2018) similarly synthesised foundational bioethical principles into the AI4People framework, adding explicability as a vital bridge between technical systems and human accountability. Yet scholars have repeatedly cautioned that high-level principles alone lack the specificity, enforcement mechanisms, and professional norms required to govern day-to-day engineering work (Mittelstadt, 2019).
+
+Schiff et al. (2021) framed this disconnect as the "principles-to-practices gap," attributing it to the disciplinary divide between ethicists and engineers, the absence of clear incentives, and the difficulty of embedding normative trade-offs into commercial software workflows. In an evaluation of publicly available AI ethics tools and methods, Morley et al. (2020) likewise concluded that available operationalisation artefacts remained fragmented, disproportionately focused on isolated model-level metrics, and poorly integrated across organisational roles and lifecycle phases. Empirical verification of this gap across diverse industrial settings---particularly outside North America and Western Europe---remains an active research priority.
+
+\subsection*{4.2 Responsible AI in Software Engineering and Production Lifecycles}
+Within empirical software engineering (ESE), researchers have examined how practitioners actually perceive and enact ethical responsibilities during software production. Surveying and interviewing AI practitioners, Vakkuri et al. (2020) found that while developers recognised ethical concepts, companies lacked structured tools and formal governance routines, leading teams to fall back on ad-hoc individual judgement and prioritise functional delivery. In a grounded theory literature review of practitioners' views on AI ethics, Pant et al. (2024b) identified recurrent barriers including insufficient operational guidance, organisational silos, time pressure, and ambiguity over who bears ethical responsibility. In a subsequent empirical investigation, Pant et al. (2024a) reported substantial variation in practitioners' awareness across ethical dimensions, with privacy and security receiving more concrete technical attention than fairness or broader socio-technical impacts.
+
+To bridge principles and software engineering lifecycles, several scholars have proposed lifecycle-embedded frameworks and pattern catalogues. Amugongo et al. (2023) examined how ethical requirements and safeguards can be integrated across agile software development sprints for AI-enabled mobile health applications, arguing that ethics cannot be deferred to post-hoc compliance reviews. Extending architectural thinking to responsible AI, Lu et al. (2024) compiled a catalogue of concrete governance, process, and product patterns spanning multi-level governance, verifiable documentation, and continuous runtime monitoring. Collectively, these studies highlight that ethical AI in software production is fundamentally an \textit{organisational and process engineering challenge} rather than solely a model-optimisation problem.
+
+\subsection*{4.3 Ethical Risks in AI-Assisted Development Versus AI-Enabled Software Products}
+Software production organisations face ethical risks across two distinct AI-use modalities that are often conflated in generic AI ethics surveys. In \textbf{AI-assisted software development}, practitioners employ large language models (LLMs) and coding assistants for code generation, refactoring, debugging, test synthesis, and documentation. Empirical security studies demonstrate that AI coding assistants frequently reproduce insecure coding patterns (Pearce et al., 2022) and that developers assisted by AI may write less secure code while exhibiting misplaced confidence in its correctness (Perry et al., 2023). Moreover, pasting proprietary business logic or client datasets into external cloud-hosted AI assistants creates acute data privacy, confidentiality, and intellectual-property risks.
+
+In \textbf{AI-enabled software products}, ethical risks shift toward data representativeness, algorithmic discrimination, model opacity, human-in-the-loop oversight, and post-deployment drift. Holstein et al. (2019) documented persistent gaps between academic fairness toolkits and what industry ML teams actually need---particularly support for auditing datasets, anticipating domain-specific harms, and integrating fairness checks into existing QA workflows. Foundational documentation proposals such as \textit{Datasheets for Datasets} (Gebru et al., 2021) and \textit{Model Cards for Model Reporting} (Mitchell et al., 2019) aim to institutionalise provenance and limitation disclosure across the ML lifecycle. Whether organisations in emerging markets exhibit wider implementation gaps in AI-enabled product engineering than in AI-assisted software development---or whether organisational governance dominates both contexts---remains an open empirical question tested in this study.
+
+\subsection*{4.4 Organisational AI Governance, Standards, and Professional Training}
+Recent international standards emphasise that operationalising ethical AI requires formal organisational management structures. The NIST AI Risk Management Framework (AI RMF 1.0) organises trustworthy AI practice into four continuous organisational functions---\textit{Govern, Map, Measure, and Manage}---positioning organisational governance culture, defined roles, and training as prerequisites for technical measurement (NIST, 2023). Similarly, ISO/IEC 42001 establishes certifiable requirements for an organisational AI Management System (ISO/IEC, 2023). Empirical studies of practitioner enablers corroborate the centrality of internal organisational infrastructure: Rakova et al. (2021) showed that moving organisations from reactive to proactive responsible AI practice depends on executive sponsorship, cross-functional accountability structures, and clear internal escalation pathways, while Raji et al. (2020) proposed end-to-end internal algorithmic auditing linked to sign-off gates prior to deployment.
+
+Alongside organisational policies, professional training shapes engineers' ability to recognise and mitigate ethical risks. Studies of computing and ML education reveal that ethics instruction is frequently treated as peripheral or disconnected from core engineering workflows (Saltz et al., 2019; Garrett et al., 2020; Borenstein \& Howard, 2021). Consequently, software professionals often rely on informal self-learning rather than structured organisational training. Empirical evidence comparing the effectiveness of regular formal training, occasional awareness sessions, and self-learning inside active software organisations---especially in South Asia---remains limited.
+
+\subsection*{4.5 Software Outsourcing, Supply-Chain Accountability, and Developing Economies}
+Ethical AI challenges are further complicated when software is built across organisational boundaries. In global software engineering and outsourcing, Damian (2007) demonstrated that geographical, contractual, and organisational separation between clients and offshore vendors creates persistent requirements communication breakdowns and restricts stakeholder visibility. Examining modern AI supply chains, Widder and Nafus (2023) documented "dislocated accountabilities," wherein modularity and distributed vendor-client boundaries allow teams to treat ethical risks as outside their narrow technical scope or as another actor's responsibility.
+
+Meanwhile, Responsible AI scholars working in the Global South emphasise that governance frameworks designed in Western regulatory environments frequently assume institutional resources, domain datasets, and legal enforcement infrastructures that do not hold in developing economies (Okolo et al., 2022). In Bangladesh specifically, empirical software engineering research has long documented structural disparities across firm types. Early field studies noted the emergence of offshore outsourcing links alongside uneven process formalisation (Tjia, 2003), while Begum et al. (2008) observed substantial variation in software process standard adoption (such as ISO/CMM practices) between mature enterprises and smaller local software houses. More recently, Chakraborty et al. (2024) surveyed Bangladeshi software practitioners and highlighted persistent gaps in formalised engineering practices, tooling, and quality assurance relative to mature markets. Yet no peer-reviewed quantitative study to date has systematically compared ethical AI importance--implementation gaps across Bangladesh's enterprise/internal IT, outsourcing/vendor, and domestic product organisations.
+
+\vspace{4pt}
+\section*{5. Research Gap and Research Questions}
+\addcontentsline{toc}{section}{5. Research Gap and Research Questions}
+Synthesising Sections 4.1--4.5 reveals three clear empirical gaps:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Lack of quantitative gap baselines in emerging software ecosystems:} While qualitative and conceptual studies confirm a principles-to-practice gap globally (Vakkuri et al., 2020; Schiff et al., 2021; Pant et al., 2024b), empirical benchmarks quantifying the \textit{magnitude} of dimension-specific gaps across software practitioners in Bangladesh are absent.
+\item \textbf{Confounded organisational versus individual drivers:} Existing literature leaves unclear whether implementation gaps are driven primarily by individual characteristics (professional role, years of experience, or AI-use modality) or by organisational-level structures (formal AI governance, structured training, organisation size, and business model).
+\item \textbf{Outsourcing versus domestic product dynamics:} Although supply-chain theory predicts accountability challenges in outsourcing vendors (Damian, 2007; Widder \& Nafus, 2023), little empirical work compares outsourcing/vendor firms directly against domestic product organisations and internal enterprise IT departments within the same emerging-market ecosystem.
+\end{enumerate}
+To address these gaps, this study investigates five research questions:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{RQ1:} What is the perceived importance of ethical AI practices in software production compared with their reported organisational implementation?
+\item \textbf{RQ2:} Which ethical AI dimensions demonstrate the largest implementation gaps?
+\item \textbf{RQ3:} How are organisational governance and AI ethics training associated with ethical AI implementation?
+\item \textbf{RQ4:} How do organisational characteristics relate to ethical AI implementation gaps?
+\item \textbf{RQ5:} What organisational and professional barriers affect ethical AI implementation in software production?
+\end{itemize}
+\vspace{4pt}
+\section*{6. Hypotheses}
+\addcontentsline{toc}{section}{6. Hypotheses}
+Grounded in the principles-to-practice literature (Mittelstadt, 2019; Schiff et al., 2021), AI governance standards (NIST, 2023; Rakova et al., 2021), and global software engineering research (Damian, 2007; Chakraborty et al., 2024), we evaluate five hypotheses using the survey dataset (\textit{n} = 114). Consistent with our cross-sectional observational design, all group-difference and regression tests evaluate \textit{statistical association} rather than causal proof.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{H1:} \textit{The perceived importance of ethical AI practices is higher than their reported organisational implementation.}   \textbackslash\{\}\textbackslash\{\} \textit{Operationalisation:} Paired comparison of composite \texttt{\small Mean\_\allowbreak{}Importance} vs \texttt{\small Mean\_\allowbreak{}Implementation} and each of the five paired dimension scores (\texttt{\small Importance\_\allowbreak{}*} vs \texttt{\small Implementation\_\allowbreak{}*}, 1--5 Likert scales, \textit{n} = 114), tested via two-sided Wilcoxon signed-rank tests (and paired \textit{t}-tests as parametric sensitivity) with Holm--Bonferroni correction across the five dimensions.
+\item \textbf{H2:} \textit{Formal AI governance is associated with smaller ethical AI implementation gaps.}   \textbackslash\{\}\textbackslash\{\} \textit{Operationalisation:} Comparison of \texttt{\small Mean\_\allowbreak{}Gap} and dimension-specific \texttt{\small Gap\_\allowbreak{}*} scores between respondents reporting formal organisational policies and/or training (\textit{n} = 54) versus those reporting no formal policy/training (\textit{n} = 50; excluding \textit{n} = 10 "I do not know" uncertainty responses) using two-sided Mann--Whitney \textit{U} tests with Holm correction, supplemented by multivariable HC3-robust OLS (\textit{n} = 102).
+\item \textbf{H3:} \textit{AI ethics training is associated with better reported ethical AI implementation.}   \textbackslash\{\}\textbackslash\{\} \textit{Operationalisation:} Comparison of \texttt{\small Mean\_\allowbreak{}Implementation} (and \texttt{\small Mean\_\allowbreak{}Gap}) across the four ordinal levels of \texttt{\small AI\_\allowbreak{}ethics\_\allowbreak{}training} (\textit{No training}, \textit{Self-learning only}, \textit{Occasional awareness session}, \textit{Regular formal training}; \textit{n} = 114) using Kruskal--Wallis \textit{H} tests, Holm-adjusted pairwise Mann--Whitney post-hoc tests, Spearman rank correlation ($\rho$), and multivariable HC3 OLS (\textit{n} = 102).
+\item \textbf{H4:} \textit{Delivery pressure and resource constraints are associated with larger implementation gaps.}   \textbackslash\{\}\textbackslash\{\} \textit{Operationalisation and Measurement Boundary:} The survey recorded barriers using a single-choice \texttt{\small Main\_\allowbreak{}barrier} item rather than continuous multi-item intensity scales for deadline pressure or resource scarcity. Accordingly, H4 is evaluated indirectly by testing whether respondents identifying \textit{Delivery pressure \& tight deadlines} (\textit{n} = 25) or \textit{Financial \& resource constraints} (\textit{n} = 10; combined \textit{n} = 35) as their primary barrier exhibit larger \texttt{\small Mean\_\allowbreak{}Gap} than respondents citing other primary barriers (\textit{n} = 79) via Mann--Whitney \textit{U} test and multivariable HC3 OLS.
+\item \textbf{H5:} \textit{Ethical AI implementation gaps differ across organisational types, including outsourcing, product-based and enterprise/internal IT organisations.}   \textbackslash\{\}\textbackslash\{\} \textit{Operationalisation:} Comparison of \texttt{\small Mean\_\allowbreak{}Gap}, \texttt{\small Mean\_\allowbreak{}Implementation}, and dimension-level gaps across \textit{Enterprise/internal IT} (\textit{n} = 54), \textit{Outsourcing/vendor} (\textit{n} = 32), and \textit{Product organisation} (\textit{n} = 26; excluding \textit{Startup}, \textit{n} = 2, due to insufficient subgroup size) via Kruskal--Wallis \textit{H} tests and Holm-adjusted pairwise Mann--Whitney \textit{U} post-hoc comparisons, alongside chi-square comparisons of governance and training prevalence across organisational types.
+\end{itemize}
+\vspace{4pt}
+\section*{7. Research Methodology}
+\addcontentsline{toc}{section}{7. Research Methodology}
+\subsection*{7.1 Study Design and Transparency Between Planned and Executed Procedures}
+Following empirical software engineering reporting guidelines (Kitchenham \& Pfleeger, 2008; Wohlin et al., 2012), we distinguish explicitly between \textit{planned protocol procedures}, \textit{actual executed procedures}, and \textit{post-collection analytical decisions}.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Planned protocol vs executed scope:} The study proposal (\texttt{\small Dataset/Research\_\allowbreak{}idea\_\allowbreak{}dreaft.md}) outlined a sequential explanatory mixed-methods design targeting 250--350 survey responses, 20--30 semi-structured follow-up interviews, and optional organisational document/artifact audits. In actual execution, 115 raw survey responses (\texttt{\small Survey\_\allowbreak{}Raw.csv}) were collected, yielding \textit{n} = 114 valid records after cleaning; optional organisational artifact audits were not performed; and a pre-analysis provenance check of \texttt{\small Interview\_\allowbreak{}Raw.csv} (15 records) revealed IDs \texttt{\small SYN-I01}--\texttt{\small SYN-I15} with columns explicitly named \texttt{\small Illustrative\_\allowbreak{}Insight\_\allowbreak{}Synthetic} and \texttt{\small Recommendation\_\allowbreak{}Synthetic} containing brief one-sentence summaries.
+\item \textbf{Mandatory provenance quarantine:} Because \texttt{\small SYN-I01}--\texttt{\small SYN-I15} are synthetic/illustrative summaries rather than verbatim human participant interviews, they were quarantined from all empirical statistical and thematic claims in this manuscript (Section 9 documents this audit in full). Consequently, the empirical evidence presented in Section 8 derives strictly from the quantitative cross-sectional practitioner survey (\textit{n} = 114).
+\end{enumerate}
+\textbf{Figure 1} illustrates the executed survey ingestion, cleaning, statistical inference, robustness verification, and qualitative provenance audit pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Manuscript_Assets/fig01_study_design_and_provenance_workflow.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 1.} Research design, survey cleaning pipeline, and data provenance audit distinguishing the executed quantitative survey (\textit{n} = 114) from the quarantined synthetic interview file (\texttt{\small SYN-I01}--\texttt{\small SYN-I15}).}
+\end{figure}
+\subsection*{7.2 Setting, Target Population, and Sampling}
+The study targeted software engineering and technology professionals working in Bangladesh's software production sector across four organisational settings: enterprise/internal IT departments (banking/FinTech, telecommunications, healthcare, and public-sector IT), export-oriented outsourcing/vendor companies, domestic software product organisations, and technology startups. Eligible roles encompassed developers/engineers, AI/ML engineers, QA/testing engineers, cybersecurity engineers, software architects/technical leads, project/product managers, and CTOs/senior technology managers engaged in AI-assisted software development, AI-enabled product development, or both.
+
+Recruitment used non-probability purposive and convenience sampling across professional software communities and industry networks in Bangladesh. No formal power calculation was preregistered prior to recruitment; however, for paired two-sided tests at \textit{n} = 114 ($\alpha$ = 0.05), the sample provides high statistical power for medium-to-large effects, while subgroup comparisons were strictly restricted to groups with n $\ge$ 10 (Startup, \textit{n} = 2, and 11--50 headcount in numeric size tests, \textit{n} = 8, were excluded from omnibus subgroup tests rather than combined arbitrarily).
+
+\subsection*{7.3 Survey Instrument and Measurement Constructs}
+The raw survey (\texttt{\small Dataset/rowdata/Survey\_\allowbreak{}Raw.csv}) comprises 21 columns covering:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{Respondent and organisational background (6 items):} \texttt{\small Response\_\allowbreak{}ID}, \texttt{\small Role}, \texttt{\small Experience}, \texttt{\small Organisation\_\allowbreak{}sector}, \texttt{\small Organisation\_\allowbreak{}size}, and \texttt{\small Organisation\_\allowbreak{}type}.
+\item \textbf{AI adoption and context (2 items):} \texttt{\small AI\_\allowbreak{}use\_\allowbreak{}frequency} (5-level ordinal scale from \textit{Rarely} to \textit{Daily}) and \texttt{\small AI\_\allowbreak{}use\_\allowbreak{}context} (distinguishing \textit{AI-assisted development}, \textit{AI-enabled product development}, \textit{Both}, or specific SDLC stages in Wave 1).
+\item \textbf{Perceived importance and reported implementation (10 items):} Five paired single-item 5-point Likert measures (1 = Very Low to 5 = Very High) capturing \textit{Privacy and Data Protection}, \textit{Fairness and Non-Discrimination}, \textit{Transparency and Traceability}, \textit{Accountability and Human Oversight}, and \textit{Reliability, Safety and Security} (\texttt{\small Importance\_\allowbreak{}*} and \texttt{\small Implementation\_\allowbreak{}*}).
+\item \textbf{Governance, training, and primary barrier (3 items):} \texttt{\small Organisational\_\allowbreak{}guidance}, \texttt{\small AI\_\allowbreak{}ethics\_\allowbreak{}training}, and a single-choice \texttt{\small Main\_\allowbreak{}barrier} item.
+\end{itemize}
+\textit{Absent instrument constructs:} Inspection of the raw CSV confirmed that consent confirmation, eligibility timestamps, completion duration, named AI tools, open-ended free-text comments, and a role-by-role responsibility allocation matrix were not recorded in \texttt{\small Survey\_\allowbreak{}Raw.csv} (see Section 13).
+
+\subsection*{7.4 Data Inspection, Cleaning, and Regime Harmonisation}
+All data processing was implemented in Python without altering \texttt{\small Dataset/rowdata/Survey\_\allowbreak{}Raw.csv} (SHA-256 verified before and after pipeline runs):
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Deterministic CSV parsing repair:} Standard CSV parsers failed on 36 rows (\texttt{\small BD-S028}--\texttt{\small BD-S100}) containing 22 instead of 21 comma-separated fields because \texttt{\small Organisational\_\allowbreak{}guidance} values such as "Yes, formal policies only" were unquoted. Every affected row matched the exact pattern field[19] == "Yes" and field[20].startswith(" ") and was deterministically rejoined in memory with zero data loss.
+\item \textbf{Duplicate exclusion (\textit{n} = 115 $\rightarrow$ \textit{n} = 114):} \texttt{\small BD-S010} and \texttt{\small BD-S025} were 100\% identical across all 20 content columns; \texttt{\small BD-S025} was excluded (\textit{n} = 114 primary sample), while \texttt{\small Survey\_\allowbreak{}Cleaned\_\allowbreak{}With\_\allowbreak{}Dup\_\allowbreak{}Sensitivity.csv} (\textit{n} = 115) was retained for sensitivity verification.
+\item \textbf{Three coding regimes harmonised without distortion:} Inspection revealed three sequential coding blocks inside \texttt{\small Survey\_\allowbreak{}Raw.csv} (Table 1). \texttt{\small Role}, \texttt{\small Organisation\_\allowbreak{}sector}, \texttt{\small Organisational\_\allowbreak{}guidance}, and \texttt{\small Main\_\allowbreak{}barrier} were mapped into canonical \texttt{\small *\_\allowbreak{}clean} variables while retaining all original columns. Crucially, Block 3 (\texttt{\small BD-S101}--\texttt{\small BD-S115}, \textit{n} = 15) used qualitative \texttt{\small Organisation\_\allowbreak{}size} labels (\textit{Small}, \textit{Medium}, \textit{Large}, \textit{Very large}) and overlapping \texttt{\small Experience} bands (\textit{Less than 2 years}, \textit{2--5 years}, \textit{3--5 years}, \textit{6--10 years}); these were \textbf{kept separate} from Blocks 1--2 numeric bands (\textit{n} = 99) rather than arbitrarily recoded. Similarly, Block 1 contained 14 valid respondents who named specific SDLC stages in \texttt{\small AI\_\allowbreak{}use\_\allowbreak{}context} instead of the three broad contexts (\textit{n} = 100 for broad 3-way analysis; \textit{n} = 14 reported separately).
+\item \textbf{Uncertainty and quality-control flags:} "I do not know" in \texttt{\small Organisational\_\allowbreak{}guidance} (\textit{n} = 10, 8.77\%) was treated as respondent uncertainty rather than absence of policy and excluded from binary governance tests (\textit{n} = 54 vs \textit{n} = 50). Respondents with uniform Importance ratings (\textit{n} = 18, including 17 rating all five items as 5) or uniform Implementation (\textit{n} = 5) were flagged rather than discarded (\textit{n} = 0 straight-lined all 10 Likert items) and verified via sensitivity exclusion (\textit{n} = 96). All 10 Likert columns had 0 missing and 0 out-of-range values.
+\end{enumerate}
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 1.} Survey coding regimes, data-cleaning actions, and analytical sample denominators (\textit{N} = 115 raw $\rightarrow$ \textit{n} = 114 valid).}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{L{1.8cm}L{1.9cm}rrL{5.6cm}X}
+\toprule
+\textbf{Survey Regime / Subset} & \textbf{Raw IDs} & \textbf{Raw \textit{n}} & \textbf{Valid \textit{n}} & \textbf{Key Structural Characteristics \& Cleaning Treatment} & \textbf{Analytical Use / Denominator} \\
+\midrule
+\textbf{Block 1} & \texttt{\scriptsize BD-S001}--\texttt{\scriptsize BD-S025} & 25 & 24 & Shorter role labels; numeric size bands; un-prefixed guidance; 1 exact duplicate (\texttt{\scriptsize BD-S025}) excluded; 14 valid rows specify individual SDLC stages in \texttt{\scriptsize AI\_\allowbreak{}use\_\allowbreak{}context}. & Included in full \textit{n} = 114 analyses; SDLC-stage context (\textit{n} = 14) kept separate from broad 3-way context (\textit{n} = 100). \\
+\textbf{Block 2} & \texttt{\scriptsize BD-S026}--\texttt{\scriptsize BD-S100} & 75 & 75 & Slash-separated role labels; 36 unquoted-comma rows repaired in \texttt{\scriptsize Organisational\_\allowbreak{}guidance}; numeric size bands (1--10 to >500); 3 broad \texttt{\scriptsize AI\_\allowbreak{}use\_\allowbreak{}context} options. & Included in full \textit{n} = 114 analyses; combined with Block 1 (\textit{n} = 99) for numeric size \& standard experience analyses. \\
+\textbf{Block 3} & \texttt{\scriptsize BD-S101}--\texttt{\scriptsize BD-S115} & 15 & 15 & Shorter role labels; qualitative \texttt{\scriptsize Organisation\_\allowbreak{}size} (\textit{Small}--\textit{Very large}); overlapping \texttt{\scriptsize Experience} bands (<2, 2--5, 3--5, 6--10); distinct guidance \& shorter barrier labels. & Included in full \textit{n} = 114 analyses (\texttt{\scriptsize Role}, \texttt{\scriptsize Org\_\allowbreak{}type}, Guidance, Training, Barriers, Likert); size/experience kept separate (\textit{n} = 15). \\
+\textbf{Full Valid Sample} & \texttt{\scriptsize BD-S001}--\texttt{\scriptsize BD-S115} (excl. S025) & \textbf{115} & \textbf{114} & 0 missing values across all 21 original columns; 36 CSV comma repairs; 1 duplicate excluded. & Primary sample (\textit{n} = 114); sensitivity dataset (\textit{n} = 115); known-guidance subset (\textit{n} = 104); org-type comparison (\textit{n} = 112); HC3 OLS (\textit{n} = 102). \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+\subsection*{7.5 Statistical Analysis and Reproducibility}
+Because Shapiro--Wilk tests rejected normality on all five paired dimension difference scores (\textit{p} < 0.001) and Likert items are ordinal, non-parametric tests served as the primary inferential strategy:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{Paired comparisons (H1, RQ1--RQ2):} Two-sided Wilcoxon signed-rank tests with matched-pairs rank-biserial correlation ($r_{\mathrm{rb}}$) as effect size, Holm--Bonferroni step-down correction across the five dimensions (Holm, 1979), and 5,000-iteration seeded bootstrap (seed = 42) 95\% confidence intervals for mean gaps. Paired \textit{t}-tests and Cohen's $d\_z$ are reported alongside as parametric robustness checks.
+\item \textbf{Scale consistency:} Cronbach's $\alpha$ and mean inter-item Spearman rank correlations were evaluated across the five Importance, Implementation, and Gap items, interpreted cautiously as cross-domain formative composites rather than unidimensional psychometric scales.
+\item \textbf{Subgroup and categorical analyses (H2--H5, RQ3--RQ5):} Two-group comparisons used two-sided Mann--Whitney \textit{U} tests with rank-biserial $r_{\mathrm{rb}}$; multi-group comparisons (k $\ge$ 3, restricted to groups with n $\ge$ 10) used Kruskal--Wallis \textit{H} tests with Tomczak and Tomczak's (2014) $\varepsilon^2$ effect size and Holm-adjusted pairwise Mann--Whitney post-hoc tests. Categorical associations across organisational types used Pearson chi-square tests with Cramér's \textit{V}. Ordinal trends for training used Spearman $\rho$.
+\item \textbf{Multivariable robustness check:} To assess whether governance, training, organisation type, and barrier indicators retained independent associations when mutually adjusted, HC3 heteroscedasticity-consistent OLS regressions (\textit{n} = 102, excluding Don't know \textit{n} = 10 and Startup \textit{n} = 2) were estimated on composite \texttt{\small Mean\_\allowbreak{}Gap} and \texttt{\small Mean\_\allowbreak{}Implementation}.
+\end{itemize}
+All analyses are 100\% reproducible from the raw CSVs via \texttt{\small python3 run\_\allowbreak{}pipeline.py} and \texttt{\small python3 src/09\_\allowbreak{}prepare\_\allowbreak{}manuscript\_\allowbreak{}assets.py} using Python 3.12 (pandas 2.3.3, scipy 1.17.1, statsmodels 0.15.0, matplotlib 3.10.8, seaborn 0.13.2), verified by \texttt{\small tests/test\_\allowbreak{}pipeline.py}.
+
+\vspace{4pt}
+\section*{8. Results}
+\addcontentsline{toc}{section}{8. Results}
+\subsection*{8.1 Participant, Organisational, and AI-Adoption Characteristics}
+The valid primary sample (\textit{n} = 114) achieved balanced representation across seven technical and managerial roles (Table 2; Figure 2A). Software Architects / Technical Leads formed the largest group (18.42\%, \textit{n} = 21), followed by Software Developers / Engineers (15.79\%, \textit{n} = 18), Cybersecurity / Security Engineers (14.91\%, \textit{n} = 17), QA / Software Testing Engineers (14.04\%, \textit{n} = 16), AI/ML Engineers (13.16\%, \textit{n} = 15), Project / Product Managers (12.28\%, \textit{n} = 14), and CTOs / Senior Management (11.40\%, \textit{n} = 13). Among Blocks 1--2 (\textit{n} = 99), 28.28\% (\textit{n} = 28) held over 10 years of experience and 19.19\% (\textit{n} = 19) held 7--10 years, alongside early-career respondents (16.16\% <1 year, 20.20\% 1--3 years); Block 3 (\textit{n} = 15) similarly included mid-to-senior practitioners (40.00\% 6--10 years, 20.00\% >10 years).
+
+Organisationally (Figure 2B--C), nearly half worked in Enterprise/internal IT (47.37\%, \textit{n} = 54), followed by Outsourcing/vendor firms (28.07\%, \textit{n} = 32), Product organisations (22.81\%, \textit{n} = 26), and Startups (1.75\%, \textit{n} = 2). Industry sectors spanned IT Services / Outsourcing (21.05\%, \textit{n} = 24), FinTech / Banking (14.04\%, \textit{n} = 16), Government / Public-Sector IT (12.28\%, \textit{n} = 14), E-commerce / Retail (11.40\%, \textit{n} = 13), Telecom / Technology (10.53\%, \textit{n} = 12), Healthcare Technology (10.53\%, \textit{n} = 12), Software Development / Product (10.53\%, \textit{n} = 12), Startup (8.77\%, \textit{n} = 10), and Enterprise IT / Other (0.88\%, \textit{n} = 1). In Blocks 1--2 (\textit{n} = 99), large organisations predominated (37.37\% >500 employees; 30.30\% 201--500), whereas smaller firms (1--10 and 11--50) represented 19.19\% combined.
+
+AI adoption was pervasive (Figure 2D; Figure 3): 45.61\% (\textit{n} = 52) used AI daily and 28.07\% (\textit{n} = 32) several times per week (73.68\% frequent users), with Software Developers (72.2\% daily) and AI/ML Engineers (66.7\% daily) leading daily adoption and QA/Testing Engineers reporting 100\% usage at least several times per week (50.0\% daily, 50.0\% several times/week). Among the \textit{n} = 100 respondents answering the broad AI-use context item, 39.00\% (\textit{n} = 39) engaged in AI-enabled product development, 33.00\% (\textit{n} = 33) in AI-assisted development, and 28.00\% (\textit{n} = 28) in both; the remaining 14 Block-1 respondents specified individual SDLC activities (testing/QA \textit{n} = 3, cybersecurity \textit{n} = 3, requirements/documentation \textit{n} = 3, code generation \textit{n} = 3, debugging/code review \textit{n} = 1, architecture/design \textit{n} = 1).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{L{4.2cm}L{6.2cm}rrR{2.4cm}}
+\caption*{{\normalsize\textbf{Table 2.} Demographic, organisational, and AI-adoption profile of survey respondents (\textit{n} = 114 valid primary sample).}} \\
+\toprule
+\textbf{Variable} & \textbf{Category} & \textbf{\textit{n}} & \textbf{Valid \textit{N}} & \textbf{\%} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\textit{Table 2 (continued)}} \\
+\toprule
+\textbf{Variable} & \textbf{Category} & \textbf{\textit{n}} & \textbf{Valid \textit{N}} & \textbf{\%} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Professional Role (harmonised)} & Software Architect / Technical Lead & 21 & 114 & 18.42 \\
+ & Software Developer / Engineer & 18 & 114 & 15.79 \\
+ & Cybersecurity / Security Engineer & 17 & 114 & 14.91 \\
+ & QA / Software Testing Engineer & 16 & 114 & 14.04 \\
+ & AI/ML Engineer & 15 & 114 & 13.16 \\
+ & Project / Product Manager & 14 & 114 & 12.28 \\
+ & CTO / Technology Manager / Senior Management & 13 & 114 & 11.40 \\
+\textbf{Organisation Type} & Enterprise/internal IT & 54 & 114 & 47.37 \\
+ & Outsourcing/vendor & 32 & 114 & 28.07 \\
+ & Product organisation & 26 & 114 & 22.81 \\
+ & Startup & 2 & 114 & 1.75 \\
+\textbf{Organisation Size (Blocks 1--2 numeric)} & More than 500 & 37 & 99 & 37.37 \\
+ & 201--500 & 30 & 99 & 30.30 \\
+ & 51--200 & 13 & 99 & 13.13 \\
+ & 1--10 & 11 & 99 & 11.11 \\
+ & 11--50 & 8 & 99 & 8.08 \\
+\textbf{Organisation Size (Block 3 qualitative)} & Medium / Small / Large / Very large & 5 / 4 / 4 / 2 & 15 & 33.3 / 26.7 / 26.7 / 13.3 \\
+\textbf{Experience (Blocks 1--2 standard)} & More than 10 years & 28 & 99 & 28.28 \\
+ & 1--3 years & 20 & 99 & 20.20 \\
+ & 7--10 years & 19 & 99 & 19.19 \\
+ & 4--6 years & 16 & 99 & 16.16 \\
+ & Less than 1 year & 16 & 99 & 16.16 \\
+\textbf{Experience (Block 3 overlapping)} & 6--10 / 2--5 / >10 / 3--5 / <2 years & 6 / 3 / 3 / 2 / 1 & 15 & 40.0 / 20.0 / 20.0 / 13.3 / 6.7 \\
+\textbf{AI Use Frequency} & Daily & 52 & 114 & 45.61 \\
+ & Several times a week & 32 & 114 & 28.07 \\
+ & About once a week & 19 & 114 & 16.67 \\
+ & A few times a month & 10 & 114 & 8.77 \\
+ & Rarely & 1 & 114 & 0.88 \\
+\textbf{AI Use Context (3 broad categories)} & AI-enabled product development & 39 & 100 & 39.00 \\
+ & AI-assisted development & 33 & 100 & 33.00 \\
+ & Both AI-assisted and AI-enabled products & 28 & 100 & 28.00 \\
+\textbf{Organisational Guidance (harmonised)} & No formal guidance & 44 & 114 & 38.60 \\
+ & Formal policies only & 31 & 114 & 27.19 \\
+ & Training only & 15 & 114 & 13.16 \\
+ & Don't know (uncertainty) & 10 & 114 & 8.77 \\
+ & Both formal policies and training & 8 & 114 & 7.02 \\
+ & Informal team guidance & 6 & 114 & 5.26 \\
+\textbf{AI Ethics Training} & Occasional awareness session & 48 & 114 & 42.11 \\
+ & Self-learning only & 30 & 114 & 26.32 \\
+ & No training & 20 & 114 & 17.54 \\
+ & Regular formal training & 16 & 114 & 14.04 \\
+\end{longtable}
+
+\endgroup
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Results/05_Figures/fig02_demographics.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 2.} Respondent demographic distribution across professional role (\textit{n} = 114), organisation type (\textit{n} = 114), numeric organisation size bands (\textit{n} = 99, excluding 15 Block-3 qualitative-size responses), and AI usage frequency (\textit{n} = 114).}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Results/05_Figures/fig03_ai_adoption_by_role.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 3.} Stacked percentage distribution of AI usage frequency across the seven harmonised professional role categories (\textit{n} = 114).}
+\end{figure}
+\subsection*{8.2 Measurement Consistency and Distributional Diagnostics}
+Because the five ethical items evaluate conceptually distinct domains rather than redundant indicators of a single unidimensional construct, internal consistency statistics are reported cautiously as indicators of cross-domain co-occurrence (Table 3). Reported implementation across the five domains showed high internal consistency (Cronbach's $\alpha$ = 0.843, mean inter-item Spearman \textit{r} = 0.513, range 0.399--0.586), indicating that organisations implementing safeguards in one ethical domain tended to implement them in others. By contrast, perceived importance exhibited modest consistency ($\alpha$ = 0.573, mean Spearman \textit{r} = 0.205, range 0.058--0.415), reflecting both ceiling compression on reliability/security (74.56\% rated 5) and genuinely distinct prioritisation across domains. The five-dimension gap composite achieved $\alpha$ = 0.714 (mean \textit{r} = 0.316).
+
+Shapiro--Wilk normality tests rejected normality on all five individual dimension difference scores (\textit{W} = 0.8581 to 0.9144, all p $\le$ 1.96e-06), whereas the 5-dimension composite \texttt{\small Mean\_\allowbreak{}Gap} did not significantly depart from normality (\textit{W} = 0.9801, \textit{p} = 0.0869). Accordingly, non-parametric tests remain primary throughout.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 3.} Cross-domain internal consistency and inter-item correlation diagnostics (\textit{n} = 114).}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{L{3.2cm}R{0.9cm}R{0.9cm}R{1.4cm}R{1.7cm}L{1.7cm}X}
+\toprule
+\textbf{5-Dimension Composite} & \textbf{Items (\textit{k})} & \textbf{Valid \textit{N}} & \textbf{Cronbach's $\alpha$} & \textbf{Mean Inter-Item Spearman r} & \textbf{Min--Max Spearman r} & \textbf{Interpretive Note} \\
+\midrule
+Perceived Importance Composite & 5 & 114 & 0.573 & 0.205 & 0.058--0.415 & Formative multi-domain index; constrained by ceiling ratings on technical safety/privacy. \\
+Reported Implementation Composite & 5 & 114 & 0.843 & 0.513 & 0.399--0.586 & Reflects co-occurrence of organisational ethical practices across domains. \\
+Implementation Gap Composite & 5 & 114 & 0.714 & 0.316 & 0.184--0.443 & Difference composite (Importance - Implementation) across five paired domains. \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+\subsection*{8.3 Perceived Ethical Importance and Reported Implementation Scores}
+Answering \textbf{RQ1}, practitioners endorsed high importance across all five ethical dimensions, with composite importance averaging \textit{M} = 4.461 (SD = 0.388, Med = 4.40, IQR = 0.60), while composite reported implementation averaged only \textit{M} = 3.111 (SD = 0.634, Med = 3.00, IQR = 1.00) (Table 4; Figure 4).
+
+A clear domain hierarchy emerged. On perceived importance, \textit{Reliability, Safety and Security} ranked highest (\textit{M} = 4.746, Med = 5.0, with 100.00\% rating 4 or 5 and 74.56\% rating 5), closely followed by \textit{Privacy and Data Protection} (\textit{M} = 4.588, Med = 5.0, 95.61\% high) and \textit{Accountability and Human Oversight} (\textit{M} = 4.561, Med = 5.0, 93.86\% high). \textit{Transparency and Traceability} (\textit{M} = 4.272, Med = 4.0, 79.82\% high) and \textit{Fairness and Non-Discrimination} (\textit{M} = 4.140, Med = 4.0, 79.82\% high) were rated slightly lower, with 20.18\% (\textit{n} = 23) selecting neutral (3), yet zero respondents rated any dimension 1 or 2 on importance.
+
+Reported organisational implementation exhibited a markedly wider downward spread (Figure 4B). Only \textit{Reliability, Safety and Security} attained a median of 4.0 (\textit{M} = 3.746, 64.04\% high 4--5, 2.63\% low 1--2), followed by \textit{Privacy and Data Protection} (\textit{M} = 3.298, Med = 3.0, 43.86\% high, 19.30\% low). By contrast, three socio-technical dimensions showed predominantly low-to-moderate implementation: \textit{Accountability and Human Oversight} (\textit{M} = 2.974, Med = 3.0, 35.09\% rating 1--2), \textit{Transparency and Traceability} (\textit{M} = 2.912, Med = 3.0, 29.82\% rating 1--2, 0 ratings of 5), and \textit{Fairness and Non-Discrimination} (\textit{M} = 2.623, Med = 3.0, 47.37\% rating 1--2, 0 ratings of 5, and only 11.40\% rating 4).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 4.} Descriptive statistics and response distributions for perceived importance and reported implementation (\textit{n} = 114).}
+\vspace{4pt}
+\begin{tabular}{L{3.1cm}L{1.65cm}R{0.8cm}R{0.75cm}L{2.05cm}R{0.65cm}R{0.75cm}R{1.15cm}R{1.05cm}R{1.15cm}}
+\toprule
+\textbf{Ethical Dimension} & \textbf{Construct} & \textbf{Mean} & \textbf{SD} & \textbf{95\% Bootstrap CI} & \textbf{Med} & \textbf{IQR} & \textbf{Rating 1--2 (\%)} & \textbf{Rating 3 (\%)} & \textbf{Rating 4--5 (\%)} \\
+\midrule
+\textbf{Privacy \& Data Protection} & Importance & 4.588 & 0.577 & [4.482, 4.693] & 5.0 & 1.00 & 0.00 & 4.39 & 95.61 \\
+ & Implementation & 3.298 & 0.931 & [3.123, 3.456] & 3.0 & 1.00 & 19.30 & 36.84 & 43.86 \\
+\addlinespace[3pt]
+\textbf{Fairness \& Non-Discrimination} & Importance & 4.140 & 0.727 & [4.000, 4.272] & 4.0 & 1.00 & 0.00 & 20.18 & 79.82 \\
+ & Implementation & 2.623 & 0.709 & [2.491, 2.754] & 3.0 & 1.00 & 47.37 & 41.23 & 11.40 \\
+\addlinespace[3pt]
+\textbf{Transparency \& Traceability} & Importance & 4.272 & 0.779 & [4.123, 4.412] & 4.0 & 1.00 & 0.00 & 20.18 & 79.82 \\
+ & Implementation & 2.912 & 0.759 & [2.772, 3.053] & 3.0 & 1.00 & 29.82 & 47.37 & 22.81 \\
+\addlinespace[3pt]
+\textbf{Accountability \& Human Oversight} & Importance & 4.561 & 0.610 & [4.447, 4.675] & 5.0 & 1.00 & 0.00 & 6.14 & 93.86 \\
+ & Implementation & 2.974 & 0.907 & [2.816, 3.140] & 3.0 & 2.00 & 35.09 & 34.21 & 30.70 \\
+\addlinespace[3pt]
+\textbf{Reliability, Safety \& Security} & Importance & 4.746 & 0.437 & [4.658, 4.825] & 5.0 & 0.75 & 0.00 & 0.00 & 100.00 \\
+ & Implementation & 3.746 & 0.714 & [3.614, 3.877] & 4.0 & 1.00 & 2.63 & 33.33 & 64.04 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Manuscript_Assets/fig04_importance_vs_implementation_distributions.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 4.} Stacked Likert response distributions (1 = Very Low to 5 = Very High), means (\textit{M}), and medians (\textit{Med}) for perceived importance (Panel A) and reported organisational implementation (Panel B) across the five ethical AI dimensions (\textit{n} = 114).}
+\end{figure}
+\subsection*{8.4 Ethical AI Implementation Gaps and Paired Statistical Comparisons}
+Addressing \textbf{RQ1}, \textbf{RQ2}, and \textbf{H1}, paired comparisons revealed large, statistically significant implementation deficits across the composite score and every individual dimension (Table 5; Figure 5). Overall, 95.61\% (109/114) of respondents exhibited a positive composite gap (\textit{M} = 1.351, SD = 0.637, 95\% CI [1.233, 1.470], Med = 1.40, IQR = 0.80; Wilcoxon \textit{W} = 15.5, \textit{p} = 8.83e-20, $r_{\mathrm{rb}}$ = 0.995; paired \textit{t}(113) = 22.635, \textit{p} = 8.63e-44, $d\_z$ = 2.120), while 3 respondents (2.63\%) showed zero composite gap and 2 (1.75\%) showed a slight negative composite gap.
+
+Across individual dimensions (\textbf{RQ2}), \textit{Accountability and Human Oversight} demonstrated the largest gap (\textit{M} = 1.588, 95\% CI [1.421, 1.746], Med = 2.0, positive in 92.11\% of respondents, $p_{\mathrm{Holm}}$ = 8.65e-19, $r_{\mathrm{rb}}$ = 0.991), closely followed by \textit{Fairness and Non-Discrimination} (\textit{M} = 1.518, 95\% CI [1.342, 1.693], Med = 2.0, positive in 86.84\%, $p_{\mathrm{Holm}}$ = 9.28e-18, $r_{\mathrm{rb}}$ = 0.983). \textit{Transparency and Traceability} (\textit{M} = 1.360, Med = 1.0, $r_{\mathrm{rb}}$ = 0.944) and \textit{Privacy and Data Protection} (\textit{M} = 1.289, Med = 1.0, $r_{\mathrm{rb}}$ = 0.949) formed a middle tier, whereas \textit{Reliability, Safety and Security} showed the smallest---yet still substantial---gap (\textit{M} = 1.000, 95\% CI [0.860, 1.140], Med = 1.0, positive in 76.32\%, $p_{\mathrm{Holm}}$ = 1.89e-16, $r_{\mathrm{rb}}$ = 0.969). Notably, the confidence intervals for Accountability [1.421, 1.746] and Fairness [1.342, 1.693] lie completely above the confidence interval for Reliability, Safety and Security [0.860, 1.140], confirming a meaningful practical separation between socio-technical governance dimensions and engineering reliability/security.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 5.} Paired importance--implementation gap statistics, non-parametric Wilcoxon tests, and parametric robustness checks (\textit{n} = 114).}
+\vspace{4pt}
+\begin{tabular}{L{2.55cm}R{0.75cm}R{1.45cm}L{1.9cm}R{0.95cm}L{1.8cm}R{1.15cm}R{1.55cm}R{1.15cm}R{1.4cm}}
+\toprule
+\textbf{Dimension / Composite} & \textbf{Paired \textit{N}} & \textbf{Gap Mean (SD)} & \textbf{95\% Bootstrap CI} & \textbf{Gap Med (IQR)} & \textbf{Positive / Zero / Negative (\%)} & \textbf{Wilcoxon W} & \textbf{p (Holm)} & \textbf{Rank-Biserial $r_{\mathrm{rb}}$} & \textbf{Paired t (Cohen's $d\_z$)} \\
+\midrule
+\textbf{Accountability \& Human Oversight} & 114 & 1.588 (0.891) & [1.421, 1.746] & 2.0 (1.0) & 92.11 / 7.02 / 0.88 & 24.5 & 8.65e-19 & 0.991 & 19.035 (1.783) \\
+\textbf{Fairness \& Non-Discrimination} & 114 & 1.518 (0.943) & [1.342, 1.693] & 2.0 (1.0) & 86.84 / 11.40 / 1.75 & 43.0 & 9.28e-18 & 0.983 & 17.184 (1.609) \\
+\textbf{Transparency \& Traceability} & 114 & 1.360 (1.023) & [1.167, 1.544] & 1.0 (1.0) & 82.46 / 12.28 / 5.26 & 141.0 & 1.63e-16 & 0.944 & 14.191 (1.329) \\
+\textbf{Privacy \& Data Protection} & 114 & 1.289 (1.019) & [1.114, 1.482] & 1.0 (1.0) & 80.70 / 16.67 / 2.63 & 116.5 & 2.05e-16 & 0.949 & 13.505 (1.265) \\
+\textbf{Reliability, Safety \& Security} & 114 & 1.000 (0.764) & [0.860, 1.140] & 1.0 (0.0) & 76.32 / 21.93 / 1.75 & 63.0 & 1.89e-16 & 0.969 & 13.971 (1.308) \\
+\textbf{5-Dimension Composite Gap} & 114 & \textbf{1.351 (0.637)} & \textbf{[1.233, 1.470]} & \textbf{1.4 (0.8)} & \textbf{95.61 / 2.63 / 1.75} & \textbf{15.5} & \textbf{8.83e-20}* & \textbf{0.995} & \textbf{22.635 (2.120)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\noindent{\scriptsize\textit{Note:} $^{*}$ denotes single omnibus test p-value for the composite score; individual dimensions report Holm--Bonferroni adjusted p-values across 5 tests. All paired \textit{t}-tests also yielded $p_{\mathrm{Holm}}$ $\le$ 2.51e-25.}
+
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Manuscript_Assets/fig05_importance_implementation_gaps.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 5.} Mean perceived importance versus reported organisational implementation (Panel A) and mean paired implementation gaps with 95\% bootstrap confidence intervals and matched-pairs rank-biserial effect sizes ($r_{\mathrm{rb}}$) across five ethical AI dimensions (\textit{n} = 114).}
+\end{figure}
+\subsection*{8.5 Associations with Organisational Governance and AI Ethics Training}
+Addressing \textbf{RQ3}, \textbf{H2}, and \textbf{H3}, both formal organisational guidance and structured AI ethics training showed strong, consistent associations with higher reported implementation and narrower implementation gaps across every ethical dimension (Table 6; Figure 6A--B).
+
+Excluding the \textit{n} = 10 respondents who answered "I do not know" to \texttt{\small Organisational\_\allowbreak{}guidance}, respondents in organisations with formal policies and/or training (\textit{n} = 54) reported substantially higher composite implementation (\textit{M} = 3.515, SD = 0.562, Med = 3.60) than those without formal guidance (\textit{n} = 50, \textit{M} = 2.724, SD = 0.474, Med = 2.70; Mann--Whitney \textit{U} = 2298.5, \textit{p} = 5.91e-10, $p_{\mathrm{Holm}}$ = 4.72e-09, $r_{\mathrm{rb}}$ = 0.703) and significantly smaller composite gaps (\textit{M} = 0.985, Med = 1.00 vs \textit{M} = 1.668, Med = 1.60; \textit{U} = 522.0, \textit{p} = 6.16e-08, $p_{\mathrm{Holm}}$ = 4.31e-07, $|r_{\mathrm{rb}}|$ = 0.613), whereas perceived importance did not differ (\textit{M} = 4.500 vs 4.392, $p_{\mathrm{Holm}}$ = 0.170). Across individual dimensions, formal guidance corresponded to significantly smaller gaps in \textit{Reliability, Safety and Security} (\textit{M} = 0.63 vs 1.32, $p_{\mathrm{Holm}}$ = 2.26e-05, $|r_{\mathrm{rb}}|$ = 0.484), \textit{Privacy} (\textit{M} = 0.83 vs 1.68, $p_{\mathrm{Holm}}$ = 1.01e-04, $|r_{\mathrm{rb}}|$ = 0.459), \textit{Accountability} (\textit{M} = 1.22 vs 1.88, $p_{\mathrm{Holm}}$ = 6.17e-04, $|r_{\mathrm{rb}}|$ = 0.404), \textit{Transparency} (\textit{M} = 1.02 vs 1.66, $p_{\mathrm{Holm}}$ = 0.00306, $|r_{\mathrm{rb}}|$ = 0.354), and \textit{Fairness} (\textit{M} = 1.22 vs 1.80, $p_{\mathrm{Holm}}$ = 0.00414, $|r_{\mathrm{rb}}|$ = 0.333). Granularly, respondents reporting \textit{both formal policies and training} (\textit{n} = 8) achieved the highest implementation (\textit{M} = 3.875) and smallest gap (\textit{M} = 0.600), followed by \textit{formal policies only} (\textit{n} = 31, Impl \textit{M} = 3.639, Gap \textit{M} = 0.877), whereas \textit{training only} (\textit{n} = 15, Impl \textit{M} = 3.067, Gap \textit{M} = 1.413), \textit{informal team guidance} (\textit{n} = 6, Impl \textit{M} = 3.033, Gap \textit{M} = 1.633), and \textit{no formal guidance} (\textit{n} = 44, Impl \textit{M} = 2.682, Gap \textit{M} = 1.673) trailed noticeably.
+
+AI ethics training (\textit{n} = 114) exhibited a strong monotonic positive correlation with composite implementation (Spearman $\rho$ = 0.562, \textit{p} = 8.03e-11) and a negative correlation with composite gap ($\rho$ = -0.423, \textit{p} = 2.81e-06). Kruskal--Wallis tests confirmed large omnibus differences on \texttt{\small Mean\_\allowbreak{}Implementation} (\textit{H} = 42.257, $p_{\mathrm{Holm}}$ = 2.83e-08, $\varepsilon^2$ = 0.357) and \texttt{\small Mean\_\allowbreak{}Gap} (\textit{H} = 26.211, $p_{\mathrm{Holm}}$ = 6.03e-05, $\varepsilon^2$ = 0.211), significant across all five individual dimensions ($p_{\mathrm{Holm}}$ $\le$ 0.0321). Holm-adjusted pairwise post-hoc tests revealed a critical pattern: \textit{Regular formal training} (\textit{n} = 16, Impl \textit{M} = 3.800, Gap \textit{M} = 0.787) outperformed \textit{Occasional awareness sessions} (\textit{n} = 48, Impl \textit{M} = 3.288, $p_{\mathrm{Holm}}$ = 0.00805; Gap \textit{M} = 1.242, $p_{\mathrm{Holm}}$ = 0.0115), \textit{No training} (\textit{n} = 20, Impl \textit{M} = 2.790, $p_{\mathrm{Holm}}$ = 3.77e-06), and \textit{Self-learning only} (\textit{n} = 30, Impl \textit{M} = 2.673, $p_{\mathrm{Holm}}$ = 1.92e-07). Moreover, \textit{Occasional awareness sessions} outperformed both \textit{No training} (Impl $p_{\mathrm{Holm}}$ = 0.0115) and \textit{Self-learning only} (Impl $p_{\mathrm{Holm}}$ = 1.43e-04), whereas \textit{Self-learning only} did \textbf{not} differ significantly from \textit{No training} on either implementation ($p_{\mathrm{Holm}}$ = 0.302) or gap ($p_{\mathrm{Holm}}$ = 0.523).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 6.} Subgroup comparisons for organisational governance (\textit{n} = 104) and AI ethics training (\textit{n} = 114).}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{L{4.0cm}L{2.4cm}L{2.1cm}XR{1.2cm}L{1.85cm}}
+\toprule
+\textbf{Grouping Variable \& Subgroup (\textit{n})} & \textbf{Implementation \textit{M} (Med)} & \textbf{Gap \textit{M} (Med)} & \textbf{Omnibus / Two-Group Test on Gap} & \textbf{p (Holm)} & \textbf{Effect Size} \\
+\midrule
+\textbf{Organisational Guidance (excl. \textit{Don't know}, \textit{n} = 104)} &  &  & Mann--Whitney \textit{U} = 522.0 & 4.31e-07 & $|r_{\mathrm{rb}}|$ = 0.613 \\
+--- Formal policy and/or training (\textit{n} = 54) & 3.515 (3.60) & 0.985 (1.00) & \textit{(Impl test: \textit{U} = 2298.5)} & 4.72e-09 & $r_{\mathrm{rb}}$ = 0.703 \\
+--- No formal policy/training (\textit{n} = 50) & 2.724 (2.70) & 1.668 (1.60) &  &  &  \\
+\textbf{AI Ethics Training (\textit{n} = 114)} &  &  & Kruskal--Wallis \textit{H} = 26.211 & 6.03e-05 & $\varepsilon^2$ = 0.211 \\
+--- Regular formal training (\textit{n} = 16) & 3.800 (3.80) & 0.787 (0.90) & \textit{(Impl test: \textit{H} = 42.257)} & 2.83e-08 & $\varepsilon^2$ = 0.357 \\
+--- Occasional awareness session (\textit{n} = 48) & 3.288 (3.20) & 1.242 (1.40) &  &  &  \\
+--- Self-learning only (\textit{n} = 30) & 2.673 (2.80) & 1.660 (1.60) &  &  &  \\
+--- No training (\textit{n} = 20) & 2.790 (2.80) & 1.600 (1.50) &  &  &  \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Manuscript_Assets/fig06_gaps_by_governance_training_orgtype.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 6.} Distribution of five-dimension composite implementation gaps across formal organisational governance (\textit{n} = 104, Panel A), AI ethics training level (\textit{n} = 114, Panel B), and organisation type (\textit{n} = 112, Panel C). Boxplots show median and interquartile range (showfliers = False); points show individual respondents.}
+\end{figure}
+\subsection*{8.6 Organisational Type, Size, Role, Experience, and AI-Use Context Comparisons}
+Addressing \textbf{RQ4} and \textbf{H5}, organisational structure strongly differentiated implementation gaps, whereas individual professional role, experience, and AI-use context did not (Table 7; Figure 6C).
+
+Across the three organisational types with adequate sample sizes (\textit{n} = 112, excluding \textit{Startup}, \textit{n} = 2), Kruskal--Wallis tests identified significant differences in \texttt{\small Mean\_\allowbreak{}Gap} (\textit{H} = 19.011, $p_{\mathrm{Holm}}$ = 5.21e-04, $\varepsilon^2$ = 0.156) and \texttt{\small Mean\_\allowbreak{}Implementation} (\textit{H} = 28.076, $p_{\mathrm{Holm}}$ = 6.40e-06, $\varepsilon^2$ = 0.239), along with dimension-level gaps in \textit{Transparency} (\textit{H} = 13.754, $p_{\mathrm{Holm}}$ = 0.00619, $\varepsilon^2$ = 0.108), \textit{Fairness} (\textit{H} = 10.947, $p_{\mathrm{Holm}}$ = 0.02099, $\varepsilon^2$ = 0.082), and \textit{Reliability, Safety and Security} (\textit{H} = 9.395, $p_{\mathrm{Holm}}$ = 0.03648, $\varepsilon^2$ = 0.068). Holm-adjusted pairwise post-hoc tests confirmed that Enterprise/internal IT (\textit{n} = 54, Gap \textit{M} = 1.070, Impl \textit{M} = 3.444) achieved significantly smaller gaps than both Outsourcing/vendor firms (\textit{n} = 32, Gap \textit{M} = 1.519, Impl \textit{M} = 2.919; \textit{U} = 501.0, $p_{\mathrm{Holm}}$ = 0.00225, $r_{\mathrm{rb}}$ = -0.420) and Product organisations (\textit{n} = 26, Gap \textit{M} = 1.669, Impl \textit{M} = 2.685; \textit{U} = 336.5, $p_{\mathrm{Holm}}$ = 0.00050, $r_{\mathrm{rb}}$ = -0.521). Crucially, however, Outsourcing/vendor and Product organisations did \textbf{not} differ significantly from one another on \texttt{\small Mean\_\allowbreak{}Gap} (\textit{U} = 344.5, $p_{\mathrm{Holm}}$ = 0.263, $r_{\mathrm{rb}}$ = -0.172) or \texttt{\small Mean\_\allowbreak{}Implementation} ($p_{\mathrm{Holm}}$ = 0.0577). Chi-square cross-tabulations illuminate this divide: among respondents with known governance status, 84.78\% (39/46) in Enterprise/internal IT reported formal policies and/or training compared with only 28.12\% (9/32) in Outsourcing/vendor firms and 20.83\% (5/24) in Product organisations ($\chi^2$ = 36.452, df = 2, \textit{p} = 1.22e-08, Cramér's V = 0.598). Similarly, 29.63\% (16/54) of Enterprise respondents received regular formal AI ethics training versus 0.00\% (0/32) in Outsourcing/vendor and 0.00\% (0/26) in Product organisations ($\chi^2$ = 36.120, df = 6, \textit{p} = 2.61e-06, Cramér's V = 0.402).
+
+Organisation size (\textit{n} = 91 across numeric bands with n $\ge$ 10, excluding 11--50 [\textit{n} = 8] and Block-3 qualitative labels [\textit{n} = 15]) likewise showed a clear gradient: organisations with >500 employees (\textit{n} = 37, Gap \textit{M} = 1.06, Impl \textit{M} = 3.48) outperformed micro-firms of 1--10 employees (\textit{n} = 11, Gap \textit{M} = 1.87, Impl \textit{M} = 2.53; post-hoc $p_{\mathrm{Holm}}$ = 0.00422, $r_{\mathrm{rb}}$ = -0.678), with 201--500 (\textit{n} = 30, Gap \textit{M} = 1.28) also outperforming 1--10 ($p_{\mathrm{Holm}}$ = 0.0272, $r_{\mathrm{rb}}$ = -0.570; omnibus \textit{H} = 16.161, $p_{\mathrm{Holm}}$ = 0.00736, $\varepsilon^2$ = 0.151).
+
+By contrast, \textbf{Professional Role} (\textit{n} = 114), \textbf{Experience} (Blocks 1--2, \textit{n} = 99), and \textbf{AI-Use Context} (AI-enabled product \textit{n} = 39, AI-assisted \textit{n} = 33, Both \textit{n} = 28; \textit{n} = 100) yielded \textbf{zero statistically significant differences} on \texttt{\small Mean\_\allowbreak{}Gap}, \texttt{\small Mean\_\allowbreak{}Implementation}, \texttt{\small Mean\_\allowbreak{}Importance}, or any individual dimension after Holm correction (all $p_{\mathrm{Holm}}$ $\ge$ 0.128 for Role; all $p_{\mathrm{Holm}}$ $\ge$ 0.728 for Experience; all $p_{\mathrm{Holm}}$ = 1.000 for AI-Use Context).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 7.} Omnibus subgroup tests and key pairwise comparisons across organisational and professional factors.}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{L{2.7cm}L{2.0cm}L{1.55cm}L{1.35cm}R{1.15cm}R{1.15cm}L{1.55cm}X}
+\toprule
+\textbf{Grouping Factor (Valid \textit{N})} & \textbf{Outcome} & \textbf{Test} & \textbf{Statistic} & \textbf{p (Raw)} & \textbf{p (Holm)} & \textbf{Effect Size} & \textbf{Key Group Means / Post-Hoc Summary} \\
+\midrule
+\textbf{Organisation Type} (\textit{n} = 112, excl. Startup \textit{n} = 2) & Composite Mean Gap & Kruskal--Wallis & \textit{H} = 19.011 & 7.44e-05 & 5.21e-04 & $\varepsilon^2$ = 0.156 & Enterprise (1.07) < Outsourcing (1.52, $p_{\mathrm{Holm}}$ = 0.0023) \& Product (1.67, $p_{\mathrm{Holm}}$ = 0.0005); Outsourcing vs Product NS ($p_{\mathrm{Holm}}$ = 0.263). \\
+ & Composite Mean Impl. & Kruskal--Wallis & \textit{H} = 28.076 & 8.00e-07 & 6.40e-06 & $\varepsilon^2$ = 0.239 & Enterprise (3.44) > Outsourcing (2.92, $p_{\mathrm{Holm}}$ = 1.38e-04) \& Product (2.68, $p_{\mathrm{Holm}}$ = 2.36e-05). \\
+ & Gap: Transparency & Kruskal--Wallis & \textit{H} = 13.754 & 1.03e-03 & 6.19e-03 & $\varepsilon^2$ = 0.108 & Enterprise (0.98) < Outsourcing (1.62, $p_{\mathrm{Holm}}$ = 0.0077) \& Product (1.77, $p_{\mathrm{Holm}}$ = 0.0048). \\
+ & Gap: Fairness & Kruskal--Wallis & \textit{H} = 10.947 & 4.20e-03 & 2.10e-02 & $\varepsilon^2$ = 0.082 & Enterprise (1.19) < Outsourcing (1.81, $p_{\mathrm{Holm}}$ = 0.0164) \& Product (1.77, $p_{\mathrm{Holm}}$ = 0.0188). \\
+ & Gap: Reliability/Security & Kruskal--Wallis & \textit{H} = 9.395 & 9.12e-03 & 3.65e-02 & $\varepsilon^2$ = 0.068 & Enterprise (0.78) < Product (1.31, $p_{\mathrm{Holm}}$ = 0.0138); Outsourcing (1.09) NS vs both. \\
+\textbf{Organisation Size} (\textit{n} = 91, numeric bands n $\ge$ 10) & Composite Mean Gap & Kruskal--Wallis & \textit{H} = 16.161 & 1.05e-03 & 7.36e-03 & $\varepsilon^2$ = 0.151 & >500 (1.06) \& 201--500 (1.28) < 1--10 (1.87, $p_{\mathrm{Holm}}$ = 0.0042, 0.0272); 51--200 (1.54). \\
+ & Composite Mean Impl. & Kruskal--Wallis & \textit{H} = 22.735 & 4.59e-05 & 3.67e-04 & $\varepsilon^2$ = 0.227 & >500 (3.48) > 201--500 (3.06), 51--200 (2.92), and 1--10 (2.53; all $p_{\mathrm{Holm}}$ $\le$ 0.0171). \\
+\textbf{Professional Role} (\textit{n} = 114, \textit{k} = 7) & Composite Mean Gap & Kruskal--Wallis & \textit{H} = 9.542 & 0.145 & 0.727 & $\varepsilon^2$ = 0.033 & Non-significant (\textit{M} = 1.12 AI/ML Eng. to 1.61 Software Dev.). \\
+ & Composite Mean Impl. & Kruskal--Wallis & \textit{H} = 15.615 & 0.016 & 0.128 & $\varepsilon^2$ = 0.090 & Unadjusted \textit{p} = 0.016, but non-significant after Holm correction ($p_{\mathrm{Holm}}$ = 0.128). \\
+\textbf{Experience} (\textit{n} = 99, standard bands, \textit{k} = 5) & Composite Mean Gap & Kruskal--Wallis & \textit{H} = 2.670 & 0.615 & 1.000 & $\varepsilon^2$ = 0.000 & Non-significant across tenure bands (\textit{M} = 1.16 to 1.52). \\
+\textbf{AI-Use Context} (\textit{n} = 100, 3 broad categories) & Composite Mean Gap & Kruskal--Wallis & \textit{H} = 0.137 & 0.934 & 1.000 & $\varepsilon^2$ = 0.000 & Non-significant: AI-enabled product (1.30), AI-assisted (1.44), Both (1.39). \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+\subsection*{8.7 Implementation Barriers and Multivariable Robustness Analysis}
+Addressing \textbf{RQ5} and \textbf{H4}, respondents selected one primary barrier to ethical AI implementation (\textit{n} = 114; Figure 7A). \textit{Delivery pressure and tight deadlines} was the most frequent primary barrier (21.93\%, \textit{n} = 25), followed by \textit{Difficulty evaluating AI outputs / testing} (13.16\%, \textit{n} = 15), \textit{Data privacy, security and confidentiality} (12.28\%, \textit{n} = 14), \textit{Lack of technical expertise} (9.65\%, \textit{n} = 11), \textit{Financial and resource constraints} (8.77\%, \textit{n} = 10), \textit{Lack of organisational AI policies} (8.77\%, \textit{n} = 10), \textit{Unclear accountability and ownership} (7.02\%, \textit{n} = 8), \textit{Lack of employee training} (6.14\%, \textit{n} = 7), \textit{Lack of management support / prioritisation} (6.14\%, \textit{n} = 7), \textit{Limited employee AI ethics awareness} (3.51\%, \textit{n} = 4), \textit{Client requirements and limited context} (1.75\%, \textit{n} = 2), and \textit{Limited representative data} (0.88\%, \textit{n} = 1).
+
+In bivariate testing for \textbf{H4} (Figure 7B), respondents identifying \textit{Delivery pressure \& tight deadlines} (\textit{M} = 1.576) or \textit{Financial \& resource constraints} (\textit{M} = 1.640; combined \textit{n} = 35) as their primary barrier exhibited a significantly larger \texttt{\small Mean\_\allowbreak{}Gap} (\textit{M} = 1.594, SD = 0.573, Med = 1.60) than respondents naming other primary barriers (\textit{n} = 79, \textit{M} = 1.243, SD = 0.638, Med = 1.20; Mann--Whitney \textit{U} = 1827.0, \textit{p} = 0.0061, $r_{\mathrm{rb}}$ = 0.322). Across the six barrier categories with n $\ge$ 10 (\textit{n} = 85, Kruskal--Wallis \textit{H} = 23.023, \textit{p} = 0.0003), financial/resource constraints (\textit{M} = 1.640), delivery pressure (\textit{M} = 1.576), AI output evaluation difficulty (\textit{M} = 1.533), and lack of organisational policies (\textit{M} = 1.440) were associated with noticeably wider gaps than data privacy/security concerns (\textit{M} = 0.929) or lack of technical expertise (\textit{M} = 0.709).
+
+To evaluate independent associations while controlling for mutual confounding among governance, training, organisation type, and barrier selection, Table 8 reports HC3-robust OLS models (\textit{n} = 102, excluding Don't know \textit{n} = 10 and Startup \textit{n} = 2). Both models were statistically significant (\texttt{\small Mean\_\allowbreak{}Gap}: $R^2$ = 0.3915, Adj.~$R^2$ = 0.3462, \textit{F} = 8.232, \textit{p} = 8.43e-08; \texttt{\small Mean\_\allowbreak{}Implementation}: $R^2$ = 0.5500, Adj.~$R^2$ = 0.5164, \textit{F} = 21.173, \textit{p} = 7.23e-17). Controlling for all covariates, \textbf{formal governance} independently predicted both a smaller gap ($\beta$ = -0.3679, 95\% CI [-0.6012, -0.1345], \textit{p} = 0.0020) and higher implementation ($\beta$ = +0.3640, 95\% CI [+0.1168, +0.6112], \textit{p} = 0.0039). \textbf{AI ethics training} independently predicted higher implementation (Regular formal vs None: $\beta$ = +0.5717, \textit{p} = 0.00083; Occasional vs None: $\beta$ = +0.3687, \textit{p} = 0.00720), while Self-learning only remained indistinguishable from No training ($\beta$ = -0.0490, \textit{p} = 0.708). Notably, after adjusting for formal governance and training, the \texttt{\small Outsourcing/vendor} coefficient attenuated ($\beta$ = +0.1950, \textit{p} = 0.181 on gap), indicating that much of the enterprise-versus-outsourcing disparity overlaps with lower formal governance and training coverage, whereas Product organisation retained a modest positive direct association with \texttt{\small Mean\_\allowbreak{}Gap} ($\beta$ = +0.3087, \textit{p} = 0.0392). The \texttt{\small Delivery/Resource barrier} indicator attenuated ($\beta$ = +0.1781, \textit{p} = 0.127 on gap), reflecting co-occurrence with low-governance environments.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 8.} Multivariable HC3-robust OLS regressions on composite \texttt{\scriptsize Mean\_\allowbreak{}Gap} and \texttt{\scriptsize Mean\_\allowbreak{}Implementation} (\textit{n} = 102).}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{X R{3.35cm}R{1.15cm}R{3.35cm}R{1.15cm}}
+\toprule
+\textbf{Predictor (Reference Category)} & \textbf{Model 1: \texttt{\scriptsize Mean\_\allowbreak{}Gap} ($R^2$ = 0.392, Adj.~$R^2$ = 0.346) $\beta$ [95\% CI]} & \textbf{p} & \textbf{Model 2: \texttt{\scriptsize Mean\_\allowbreak{}Implementation} ($R^2$ = 0.550, Adj.~$R^2$ = 0.516) $\beta$ [95\% CI]} & \textbf{p} \\
+\midrule
+Intercept & +1.4237 [1.0838, 1.7636] & <0.0001 & +2.8895 [2.5537, 3.2252] & <0.0001 \\
+Formal Governance (\texttt{\scriptsize Formal policy and/or training} vs None) & \textbf{$-$0.3679 [$-$0.6012, $-$0.1345]} & \textbf{0.0020} & \textbf{+0.3640 [+0.1168, +0.6112]} & \textbf{0.0039} \\
+Training: Occasional awareness (vs No training) & $-$0.1809 [$-$0.4845, +0.1226] & 0.2428 & \textbf{+0.3687 [+0.0998, +0.6376]} & \textbf{0.0072} \\
+Training: Regular formal (vs No training) & $-$0.2906 [$-$0.6929, +0.1118] & 0.1569 & \textbf{+0.5717 [+0.2364, +0.9069]} & \textbf{0.0008} \\
+Training: Self-learning only (vs No training) & +0.0119 [$-$0.3144, +0.3383] & 0.9429 & $-$0.0490 [$-$0.3059, +0.2078] & 0.7084 \\
+Org Type: Outsourcing/vendor (vs \texttt{\scriptsize Enterprise/internal IT}) & +0.1950 [$-$0.0910, +0.4811] & 0.1815 & $-$0.1123 [$-$0.3869, +0.1622] & 0.4227 \\
+Org Type: Product organisation (vs \texttt{\scriptsize Enterprise/internal IT}) & \textbf{+0.3087 [+0.0152, +0.6021]} & \textbf{0.0392} & $-$0.3306 [$-$0.6820, +0.0208] & 0.0652 \\
+Primary Barrier: Delivery/Resource (vs Other barriers) & +0.1781 [$-$0.0508, +0.4071] & 0.1273 & $-$0.2011 [$-$0.4321, +0.0299] & 0.0880 \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Manuscript_Assets/fig07_implementation_barriers_and_gaps.png}
+\vspace{5pt}
+\parbox{0.96\textwidth}{\small\textbf{Figure 7.} Primary reported barriers to ethical AI implementation (\textit{n} = 114, Panel A; red bars denote delivery-pressure and financial/resource constraints) and composite gap comparison for H4 (\textit{n} = 35 vs \textit{n} = 79, Panel B).}
+\end{figure}
+\subsection*{8.8 Hypothesis Evaluation Summary and Sensitivity Analyses}
+Table 9 summarises the formal evaluation of \textbf{H1--H5}. \textbf{H1}, \textbf{H2}, \textbf{H3}, and \textbf{H5} are \textbf{Supported} (with H5 showing an important nuance: Outsourcing/vendor and Product organisations both exhibit larger gaps than Enterprise IT, without differing significantly from each other). \textbf{H4} is \textbf{Partially Supported}, reflecting strong bivariate support (\textit{p} = 0.0061, $r_{\mathrm{rb}}$ = 0.322) alongside attenuation in multivariable OLS (\textit{p} = 0.127) and single-choice barrier measurement limits.
+
+Three sensitivity analyses verified the robustness of these conclusions:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Duplicate sensitivity (\textit{n} = 115 vs \textit{n} = 114):} Retaining the excluded content-duplicate \texttt{\small BD-S025} yielded an overall composite \textit{Mean\_Gap} = 1.350 (vs 1.351) and shifted dimension-level mean gaps by at most 0.005 Likert points (\textit{Accountability}: 1.583 vs 1.588; \textit{Fairness}: 1.522 vs 1.518; \textit{Transparency}: 1.357 vs 1.360; \textit{Privacy}: 1.287 vs 1.289; \textit{Reliability/Security}: 1.000 vs 1.000), leaving every Holm-adjusted test identical in inference.
+\item \textbf{Survey coding-regime invariance:} Across Block 1 (\textit{n} = 24, Gap \textit{M} = 1.300), Block 2 (\textit{n} = 75, Gap \textit{M} = 1.339), and Block 3 (\textit{n} = 15, Gap \textit{M} = 1.493), composite \texttt{\small Mean\_\allowbreak{}Gap} did not differ significantly (Kruskal--Wallis \textit{H} = 1.846, \textit{p} = 0.3974), indicating that wording variations across the three survey waves did not materially distort gap estimates.
+\item \textbf{Ceiling-importance sensitivity (\textit{n} = 96):} Excluding the 18 respondents with uniform importance ratings across all five dimensions yielded \textit{Mean\_Importance} = 4.371, \textit{Mean\_Implementation} = 3.038, and \textit{Mean\_Gap} = 1.333 (compared with 1.351 in \textit{n} = 114), confirming that ceiling endorsement did not artificially inflate the observed gaps.
+\end{enumerate}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\parbox{\textwidth}{\normalsize\textbf{Table 9.} Summary evaluation of hypotheses H1--H5.}
+\vspace{4pt}
+\begin{tabularx}{\textwidth}{L{2.65cm}L{3.55cm}L{2.35cm}X L{1.65cm}}
+\toprule
+\textbf{Hypothesis} & \textbf{Operationalised Variables (\textit{N})} & \textbf{Statistical Test(s)} & \textbf{Key Result, \textit{p}-Value, Effect Size \& 95\% CI} & \textbf{Verdict} \\
+\midrule
+\textbf{H1:} Perceived importance > reported implementation & Composite \& 5 paired dimensions (\textit{n} = 114) & Paired Wilcoxon signed-rank (+ Holm); paired \textit{t} & Composite Gap \textit{M} = 1.351 [1.233, 1.470], \textit{W} = 15.5, \textit{p} = 8.83e-20, $r_{\mathrm{rb}}$ = 0.995, $d\_z$ = 2.120; all 5 dimensions $p_{\mathrm{Holm}}$ $\le$ 2.05e-16 ($r_{\mathrm{rb}}$ = 0.944--0.991). & \textbf{Supported} \\
+\textbf{H2:} Formal AI governance $\rightarrow$ smaller implementation gaps & \texttt{\scriptsize Organisational\_\allowbreak{}guidance\_\allowbreak{}grouped} (\textit{n} = 54 vs \textit{n} = 50; excl. Don't know \textit{n} = 10) on \texttt{\scriptsize Mean\_\allowbreak{}Gap} \& 5 dims & Mann--Whitney \textit{U} (+ Holm); HC3 OLS (\textit{n} = 102) & \textit{M} = 0.985 vs 1.668, \textit{U} = 522.0, $p_{\mathrm{Holm}}$ = 4.31e-07, $|r_{\mathrm{rb}}|$ = 0.613; significant on all 5 dims ($p_{\mathrm{Holm}}$ $\le$ 0.0041); OLS $\beta$ = -0.368 [-0.601, -0.135], \textit{p} = 0.0020. & \textbf{Supported} \\
+\textbf{H3:} AI ethics training $\rightarrow$ better reported implementation & \texttt{\scriptsize AI\_\allowbreak{}ethics\_\allowbreak{}training} (4 ordinal levels, \textit{n} = 114) on \texttt{\scriptsize Mean\_\allowbreak{}Implementation} & Kruskal--Wallis \textit{H} (+ Holm post-hoc); Spearman $\rho$; HC3 OLS (\textit{n} = 102) & \textit{H} = 42.257, $p_{\mathrm{Holm}}$ = 2.83e-08, $\varepsilon^2$ = 0.357; $\rho$ = 0.562, \textit{p} = 8.03e-11; Regular (3.80) > Occasional (3.29) > None (2.79) $\approx$ Self (2.67); OLS Regular $\beta$ = +0.572, \textit{p} = 0.00083. & \textbf{Supported} \\
+\textbf{H4:} Delivery pressure \& resource constraints $\rightarrow$ larger gaps & \texttt{\scriptsize Main\_\allowbreak{}barrier\_\allowbreak{}clean} (\texttt{\scriptsize Delivery/Resource} \textit{n} = 35 vs Other \textit{n} = 79) on \texttt{\scriptsize Mean\_\allowbreak{}Gap} & Mann--Whitney \textit{U}; HC3 OLS (\textit{n} = 102) & Bivariate \textit{M} = 1.594 vs 1.243, \textit{U} = 1827.0, \textit{p} = 0.0061, $r_{\mathrm{rb}}$ = 0.322; attenuates in HC3 OLS ($\beta$ = +0.178 [-0.051, +0.407], \textit{p} = 0.127); single-choice item limitation. & \textbf{Partially Supported} \\
+\textbf{H5:} Gaps differ across organisational types & \texttt{\scriptsize Organisation\_\allowbreak{}type} (Enterprise \textit{n} = 54, Outsourcing \textit{n} = 32, Product \textit{n} = 26; excl. Startup \textit{n} = 2) & Kruskal--Wallis \textit{H} (+ Holm post-hoc); chi-square & \textit{H} = 19.011, $p_{\mathrm{Holm}}$ = 5.21e-04, $\varepsilon^2$ = 0.156; Enterprise (1.07) < Outsourcing (1.52, $p_{\mathrm{Holm}}$ = 0.0023) \& Product (1.67, $p_{\mathrm{Holm}}$ = 0.0005); Outsourcing vs Product NS ($p_{\mathrm{Holm}}$ = 0.263). & \textbf{Supported} \textit{(with nuance)} \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+\vspace{4pt}
+\section*{9. Mixed-Methods Findings and Qualitative Provenance Audit}
+\addcontentsline{toc}{section}{9. Mixed-Methods Findings and Qualitative Provenance Audit}
+\subsection*{9.1 Provenance Audit of \texttt{\small Interview\_\allowbreak{}Raw.csv}}
+Although the project repository contains a qualitative analysis pipeline (\texttt{\small Results/03\_\allowbreak{}Qualitative\_\allowbreak{}Analysis/} and \texttt{\small Results/04\_\allowbreak{}Mixed\_\allowbreak{}Methods\_\allowbreak{}Integration/}) generated from \texttt{\small Dataset/rowdata/Interview\_\allowbreak{}Raw.csv}, rigorous pre-manuscript verification revealed decisive provenance indicators demonstrating that \texttt{\small Interview\_\allowbreak{}Raw.csv} does \textbf{not} contain genuine empirical interviews with human participants:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Explicit synthetic identifiers:} Every record identifier in \texttt{\small Interview\_\allowbreak{}Raw.csv} carries the prefix SYN- (\texttt{\small SYN-I01} through \texttt{\small SYN-I15}).
+\item \textbf{Explicit synthetic column headers:} The two narrative fields are explicitly named \texttt{\small Illustrative\_\allowbreak{}Insight\_\allowbreak{}Synthetic} and \texttt{\small Recommendation\_\allowbreak{}Synthetic}.
+\item \textbf{Non-transcript structure:} Each record consists of a single generic, declarative sentence of 10--14 words (insight) and 6--11 words (recommendation), accompanied by pre-assigned theme labels (\texttt{\small Primary\_\allowbreak{}Theme}, \texttt{\small Secondary\_\allowbreak{}Theme}), rather than verbatim transcripts, field notes, or contextually rich interview accounts.
+\end{enumerate}
+Accordingly, under strict empirical research integrity standards:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \texttt{\small SYN-I01}--\texttt{\small SYN-I15} (pseudonymised in intermediate outputs as \texttt{\small INT01}--\texttt{\small INT15}) are \textbf{not} presented as real participant interviews, \textbf{not} quoted as empirical participant evidence, and \textbf{not} combined with survey findings to claim mixed-methods convergence, divergence, or thematic saturation.
+\item This manuscript reframes the empirical contribution honestly as a \textbf{survey-based quantitative empirical study (\textit{n} = 114)}, while preserving the quarantined pipeline audit trail in \texttt{\small Results/03\_\allowbreak{}Qualitative\_\allowbreak{}Analysis/} and \texttt{\small Results/04\_\allowbreak{}Mixed\_\allowbreak{}Methods\_\allowbreak{}Integration/} strictly as a methodological record.
+\end{itemize}
+\subsection*{9.2 What the Quantitative Data Explain --- And Explanatory Propositions for Follow-Up Fieldwork}
+Without genuine interview transcripts, the survey establishes \textit{what} gaps exist and \textit{which} organisational variables correlate with them, while leaving the underlying \textit{day-to-day operational mechanisms} open to future qualitative investigation:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{Survey-verified patterns requiring qualitative explanation:}
+\end{itemize}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item Why \textit{Accountability and Human Oversight} (Gap \textit{M} = 1.588) and \textit{Fairness and Non-Discrimination} (Gap \textit{M} = 1.518) lag furthest behind \textit{Reliability, Safety and Security} (Gap \textit{M} = 1.000).
+\item Why \textit{Outsourcing/vendor} firms (Gap \textit{M} = 1.519, 28.12\% formal guidance) and \textit{Product organisations} (Gap \textit{M} = 1.669, 20.83\% formal guidance) report comparably wide gaps relative to \textit{Enterprise/internal IT} (Gap \textit{M} = 1.070, 84.78\% formal guidance).
+\item Why \textit{Self-learning only} (Impl \textit{M} = 2.673) fails to improve implementation over \textit{No training} (Impl \textit{M} = 2.790), whereas \textit{Occasional awareness} (\textit{M} = 3.288) and \textit{Regular formal training} (\textit{M} = 3.800) yield progressively higher implementation.
+\end{enumerate}
+Grounded in prior ESE and Responsible AI literature (Damian, 2007; Vakkuri et al., 2020; Rakova et al., 2021; Widder \& Nafus, 2023), we formulate three \textbf{testable explanatory propositions} for the unexecuted qualitative phase:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textit{Proposition P1 (Asymmetric Legacy Transfer):} Reliability, safety, and privacy practices partially inherit existing enterprise security, QA, and compliance gates, whereas fairness and AI accountability lack established SDLC templates and role ownership.
+\item \textit{Proposition P2 (Dual Pathways to Wide Gaps --- Outsourcing Boundaries vs Product Informality):} Outsourcing vendors may experience wide gaps due to contractual scope limits, incomplete client product context, and restricted post-deployment monitoring access, whereas domestic product organisations and small firms may experience equally wide gaps due to informal governance, staffing constraints, and rapid iteration pressure.
+\item \textit{Proposition P3 (Individual Discretion vs Institutionalised Routines):} Individual self-learning raises ethical awareness (reflected in high importance scores across all groups) but cannot overcome organisational delivery pressure (21.93\% top barrier) without formal policies, management sign-off gates, and shared team review routines.
+\end{itemize}
+\vspace{4pt}
+\section*{10. Discussion}
+\addcontentsline{toc}{section}{10. Discussion}
+\subsection*{10.1 Why Perceived Importance Outpaces Reported Implementation}
+Consistent with international "principles-to-practices" scholarship (Mittelstadt, 2019; Schiff et al., 2021; Pant et al., 2024a, 2024b), Bangladeshi software practitioners exhibit near-universal normative endorsement of ethical AI alongside persistent operational deficits (95.61\% positive composite gap, \textit{M} = 1.351). Crucially, the absence of significant differences in perceived importance across organisation types ($p_{\mathrm{Holm}}$ = 0.236), governance availability ($p_{\mathrm{Holm}}$ = 0.170), or training levels ($p_{\mathrm{Holm}}$ = 0.079) indicates that implementation gaps do \textbf{not} stem from practitioner indifference or lack of ethical concern. Instead, importance remains uniformly high (\textit{M} = 4.14--4.75) while reported implementation fluctuates sharply (\textit{M} = 2.62--3.75) according to organisational infrastructure. This pattern aligns directly with Vakkuri et al.'s (2020) observation that developers care about ethical outcomes yet lack institutionalised procedures to act on those concerns under commercial delivery schedules.
+
+\subsection*{10.2 Dimension Hierarchy: Technical Maturity Versus Socio-Technical Neglect}
+The observed dimension ordering reveals a clear maturity gradient between engineering-proximate safeguards and socio-technical governance. \textit{Reliability, Safety and Security} (Impl \textit{M} = 3.746, Gap \textit{M} = 1.000) and \textit{Privacy and Data Protection} (Impl \textit{M} = 3.298, Gap \textit{M} = 1.289) achieved substantially higher implementation than \textit{Transparency and Traceability} (\textit{M} = 2.912), \textit{Accountability and Human Oversight} (\textit{M} = 2.974), and \textit{Fairness and Non-Discrimination} (\textit{M} = 2.623). This mirrors Pant et al.'s (2024a) finding that practitioners operationalise privacy and security more concretely than fairness or broader transparency, and Holstein et al.'s (2019) evidence that industry teams struggle to integrate fairness auditing into conventional QA pipelines. Traditional software engineering already possesses mature regression testing, vulnerability scanning, and access-control routines that partially extend to AI components; by contrast, algorithmic fairness testing, dataset/model documentation (Gebru et al., 2021; Mitchell et al., 2019), and AI accountability escalation gates require new cross-functional practices that remain largely absent in almost half the surveyed organisations (47.37\% rating fairness implementation 1 or 2).
+
+\subsection*{10.3 Organisational Governance and Structured Training Outweigh Individual Attributes}
+A striking empirical finding of this study is the primacy of organisational-level factors over individual practitioner attributes. Neither professional role ($p_{\mathrm{Holm}}$ = 0.727), years of experience ($p_{\mathrm{Holm}}$ = 1.000), nor broad AI-use context ($p_{\mathrm{Holm}}$ = 1.000) significantly predicted implementation gaps after Holm correction. Conversely, formal organisational guidance ($|r_{\mathrm{rb}}|$ = 0.613) and structured AI ethics training ($\varepsilon^2$ = 0.357 on implementation) exerted large, consistent associations across all five ethical dimensions, and both remained independently significant predictors of implementation in multivariable HC3 OLS ($R^2$ = 0.550).
+
+Moreover, the granular training results expose the inadequacy of relying on individual initiative: \textit{Self-learning only} (26.32\% of the sample, Impl \textit{M} = 2.673) was statistically indistinguishable from \textit{No training} (\textit{M} = 2.790, $p_{\mathrm{Holm}}$ = 0.302), whereas \textit{Occasional awareness sessions} (\textit{M} = 3.288) and \textit{Regular formal training} (\textit{M} = 3.800) showed progressive, significant gains. This finding empirically reinforces critiques by Borenstein and Howard (2021), Saltz et al. (2019), and Garrett et al. (2020) that ethical software engineering cannot be left to voluntary self-study; actionable guidance and role-relevant training must be embedded into organisational onboarding and continuing engineering curricula.
+
+\subsection*{10.4 Organisational Architecture in Bangladesh: Enterprise Advantage and the Outsourcing--Product Parity}
+Bangladesh's software sector displays a pronounced structural bifurcation ($\chi^2$ = 36.452, Cramér's V = 0.598 on governance; V = 0.402 on training). Large enterprise/internal IT units---heavily represented in banking/FinTech, telecommunications, and public-sector IT (67.67\% of Blocks 1--2 firms having >200 employees)---reported 84.78\% formal guidance coverage, 29.63\% regular formal training, and the smallest composite gap (\textit{M} = 1.070). This reflects established compliance structures in regulated sectors, echoing Begum et al.'s (2008) earlier observation that larger institutional software units in Bangladesh adopt formal process standards earlier than smaller firms.
+
+By contrast, outsourcing/vendor firms (\textit{n} = 32, Gap \textit{M} = 1.519, 28.12\% formal guidance, 0.00\% regular training) lagged enterprise IT significantly, consistent with supply-chain governance challenges noted in global software engineering (Damian, 2007; Widder \& Nafus, 2023). Importantly, however, our data refute any simplistic narrative that outsourcing alone drives ethical implementation deficits: \textbf{domestic product organisations} (\textit{n} = 26, Gap \textit{M} = 1.669, 20.83\% formal guidance, 0.00\% regular training) exhibited gaps at least as wide as outsourcing vendors---and retained a significant direct gap coefficient ($\beta$ = +0.309, \textit{p} = 0.039) even after controlling for formal guidance and training in multivariable OLS. Combined with the size gradient (1--10 employees Gap \textit{M} = 1.87 vs >500 \textit{M} = 1.06) and the predominance of delivery pressure (21.93\%) as the top barrier, the evidence indicates that Bangladesh's ethical AI gap is driven by two distinct structural vulnerabilities: \textit{contractual/supply-chain under-governance} in outsourcing vendors and \textit{resource-constrained informality} in smaller and domestic product companies.
+
+\subsection*{10.5 AI-Assisted Development Versus AI-Enabled Products}
+Contrary to expectations that AI-enabled product teams would face measurably larger or smaller ethical implementation gaps than teams using AI coding assistants, no statistically significant difference emerged across \textit{AI-enabled product development} (\textit{n} = 39, Gap \textit{M} = 1.30), \textit{AI-assisted development} (\textit{n} = 33, \textit{M} = 1.44), and \textit{Both} (\textit{n} = 28, \textit{M} = 1.39; \textit{H} = 0.137, \textit{p} = 0.934). Two interpretations merit consideration. First, at a macro governance level, an organisation that lacks formal AI policies, training, and review gates leaves \textit{both} AI-assisted coding (e.g., insecure generated code or confidential prompt leakage; Pearce et al., 2022; Perry et al., 2023) and AI-enabled products (e.g., unvalidated model bias or opacity; Holstein et al., 2019) under-governed. Second, because our survey used five broad dimension-level items rather than context-specific engineering checklists, subtle practice-level differences between coding-assistant governance and ML-pipeline governance may not have been captured (see Section 13).
+
+\vspace{4pt}
+\section*{11. Practical and Policy Implications}
+\addcontentsline{toc}{section}{11. Practical and Policy Implications}
+To ensure strict traceability, Table 10 separates \textbf{evidence-supported recommendations} (directly grounded in verified survey associations from Section 8) from \textbf{propositions for future consideration} (informed by literature and structural context, requiring empirical testing).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{L{2.6cm}L{5.2cm}L{3.0cm}L{5.2cm}}
+\caption*{{\normalsize\textbf{Table 10.} Traceable practical and policy recommendations across stakeholder groups.}} \\
+\toprule
+\textbf{Stakeholder Group} & \textbf{Evidence-Supported Action (Grounded in Survey Findings)} & \textbf{Evidence Basis} & \textbf{Proposition for Future Consideration (Requires Validation)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\textit{Table 10 (continued)}} \\
+\toprule
+\textbf{Stakeholder Group} & \textbf{Evidence-Supported Action (Grounded in Survey Findings)} & \textbf{Evidence Basis} & \textbf{Proposition for Future Consideration (Requires Validation)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Software Development \& Product Companies} & Replace ad-hoc developer discretion with a written organisational AI policy and lightweight review gates across all five ethical dimensions, especially in smaller firms (1--10 employees) and product organisations (20.83\% formal guidance). & H2 ($|r_{\mathrm{rb}}|$ = 0.613); H5 (Product Gap \textit{M} = 1.669); Org Size ($p_{\mathrm{Holm}}$ = 0.0074). & Adopt risk-tiered checklists adapted from NIST AI RMF (2023) and Lu et al. (2024) calibrated to team headcount. \\
+\textbf{AI/ML Engineering Teams} & Prioritise structured fairness evaluation, bias checks, and model/data traceability documentation---the two lowest-implemented domains (Fairness \textit{M} = 2.623, Transparency \textit{M} = 2.912). & RQ2 paired gaps (Fairness Gap = 1.518, Transparency Gap = 1.360). & Standardise lightweight \textit{Model Cards} (Mitchell et al., 2019) and \textit{Datasheets} (Gebru et al., 2021) within ML repositories. \\
+\textbf{Software Developers \& QA Engineers} & Expand verification beyond functional correctness to address AI output evaluation difficulty (13.16\% \#2 barrier) and AI-assisted code security/privacy risks (12.28\% \#3 barrier). & Barriers analysis (Table 8; Figure 7); universal \texttt{\scriptsize Reliability/Security} gap (\textit{M} = 1.000). & Introduce AI-specific QA acceptance criteria and automated static/security scanning gates in CI/CD pipelines. \\
+\textbf{Technical Leadership \& Project Managers} & Establish formal accountability sign-off and human-oversight escalation points---the widest ethical deficit (Gap \textit{M} = 1.588)---and allocate explicit sprint capacity so deadline pressure (21.93\% \#1 barrier) does not crowd out reviews. & RQ2 (Accountability Gap = 1.588); H4 (\texttt{\scriptsize Delivery/Resource} bivariate \textit{p} = 0.0061). & Designate an explicit Responsible-AI owner per product/project and embed ethical checks into Definition of Done. \\
+\textbf{Outsourcing Companies \& Vendors} & Eliminate the 0.00\% regular training deficit and low formal policy coverage (28.12\%) across vendor teams to close the gap (\textit{M} = 1.519) relative to enterprise IT (1.070). & H3 ($\varepsilon^2$ = 0.357); H5 \& Table 9 chi-square (V = 0.598). & Negotiate explicit client--vendor ethical responsibility matrices, escalation contacts, and production monitoring access in contracts. \\
+\textbf{International Clients} & Recognise that offshore vendor teams frequently operate under narrow governance coverage (28.12\%); supply clear ethical requirements, privacy constraints, and acceptable AI-use rules rather than assuming vendor self-regulation. & H5 (Outsourcing Gap = 1.519 vs Enterprise = 1.070). & Co-define shared incident-reporting and post-deployment monitoring protocols across multi-vendor supply chains. \\
+\textbf{Universities \& Professional Training Providers} & Shift from voluntary self-study resources to structured, mandatory continuing-education and university modules, as self-learning alone (Impl \textit{M} = 2.673) showed no improvement over no training (2.790). & H3 post-hoc (Self vs None $p_{\mathrm{Holm}}$ = 0.302; Regular vs Self $p_{\mathrm{Holm}}$ = 1.92e-07). & Integrate hands-on fairness auditing, AI security testing, and data governance labs into SE/CS curricula (Saltz et al., 2019). \\
+\textbf{Industry Associations \& Policymakers} & Target sector-wide policy templates and subsidised training programmes toward SMEs, product firms, and outsourcing vendors rather than large enterprises alone (84.78\% already covered). & H2, H3, H5, and Org Size comparisons (>500 vs 1--10 $p_{\mathrm{Holm}}$ = 0.0042). & Develop voluntary industry-wide responsible AI baseline toolkits aligned with national digital governance initiatives. \\
+\end{longtable}
+
+\endgroup
+\vspace{4pt}
+\section*{12. Research Contributions and Novelty}
+\addcontentsline{toc}{section}{12. Research Contributions and Novelty}
+Evaluated realistically against empirical software engineering standards, this study offers three bounded contributions:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Empirical contribution:} It provides quantified, multi-dimensional empirical evidence on the gap between perceived ethical AI importance and reported organisational implementation across \textit{n} = 114 practitioners in Bangladesh (\textit{M} = 1.000 to 1.588, all $p_{\mathrm{Holm}}$ $\le$ 2.05e-16), establishing a clear ranking of deficits led by \textit{Accountability and Human Oversight} and \textit{Fairness and Non-Discrimination}, and confirming stability across sensitivity checks (\textit{n} = 115, coding regimes, and ceiling-responder exclusions). We do not claim this is the first study of AI ethics globally, nor do we claim national statistical representativeness under non-probability sampling.
+\item \textbf{Organisational contribution:} It isolates organisational governance ($|r_{\mathrm{rb}}|$ = 0.613), structured AI ethics training ($\varepsilon^2$ = 0.357), organisational type ($\varepsilon^2$ = 0.156), and firm size ($\varepsilon^2$ = 0.151) as primary correlates of ethical AI implementation---contrasting sharply with the non-significance of individual role, experience, and AI-use context (AI-assisted vs AI-enabled product). Furthermore, it uncovers the empirical parity between outsourcing/vendor and domestic product organisation gaps in Bangladesh.
+\item \textbf{Practical contribution:} It distinguishes empirically supported interventions (formal organisational guidance and structured training over self-learning) from context-sensitive operational propositions, yielding an actionable roadmap tailored to resource-constrained software organisations in developing economies.
+\end{enumerate}
+\vspace{4pt}
+\section*{13. Limitations and Threats to Validity}
+\addcontentsline{toc}{section}{13. Limitations and Threats to Validity}
+Following Wohlin et al. (2012) and Kitchenham and Pfleeger (2008), we report threats across four validity dimensions alongside instrument and provenance limitations:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{Construct Validity:} Each ethical dimension was measured using a single-item 5-point Likert importance score and a single-item implementation score rather than multi-item psychometric scales, preventing confirmatory factor analysis or construct-level reliability assessment (the five-item composites yielded $\alpha$ = 0.573 for importance and 0.843 for implementation across distinct domains). Additionally, the raw survey lacked explicit "Not applicable" options on Likert items, specific AI tool inventories, a role-by-role responsibility matrix, continuous scales for deadline/resource pressure (limiting H4 to single-choice \texttt{\small Main\_\allowbreak{}barrier} analysis), and consent/completion-duration fields. Three slightly differing coding regimes (Blocks 1--3) were present in \texttt{\small Survey\_\allowbreak{}Raw.csv}; although harmonised transparently without arbitrary recoding of Block 3 qualitative sizes (\textit{n} = 15) or Block 1 SDLC-stage contexts (\textit{n} = 14), 15 Block-3 records could not be included in numeric size or standard experience subgroup tests.
+\item \textbf{Internal Validity and Causal Inference:} Because the survey is cross-sectional and observational, strong associations (such as formal governance and training with higher implementation) cannot establish causal direction; mature enterprises may simultaneously adopt formal policies, training, and technical controls. Self-reported importance and implementation scores are susceptible to social desirability bias, ceiling effects (17 respondents rated all five importance items 5, though excluding all 18 uniform-importance rows yielded an almost identical \textit{Mean\_Gap} = 1.333), and perceptual errors---implementation scores reflect \textit{practitioner perceptions} rather than objectively audited engineering artifacts.
+\item \textbf{External Validity and Sampling:} Convenience/purposive recruitment achieved \textit{n} = 114 valid responses against a planned target of 250--350, and is not statistically representative of the entire Bangladeshi software workforce. Large enterprises (>200 employees in Blocks 1--2) were comparatively well represented (67.67\%), whereas independent \textit{Startups} (\textit{n} = 2) and 11--50 headcount firms (\textit{n} = 8) were under-represented and excluded from subgroup tests. Potential clustering of multiple respondents within the same employer could not be modelled because company identifiers were absent. Findings reflect a single emerging-market country and require cross-national replication.
+\item \textbf{Conclusion Validity and Qualitative Provenance:} Statistical conclusions were protected via non-parametric tests matching skewed difference distributions, Holm--Bonferroni correction across multiple tests, exact reporting of group denominators, and HC3-robust multivariable checks. Most importantly, the planned qualitative interview strand (20--30 interviews) and organisational artifact audits were not available as verified empirical data; \texttt{\small Interview\_\allowbreak{}Raw.csv} (\texttt{\small SYN-I01}--\texttt{\small SYN-I15}, \texttt{\small *\_\allowbreak{}Synthetic}) was strictly excluded from empirical evidence.
+\end{itemize}
+\vspace{4pt}
+\section*{14. Future Research}
+\addcontentsline{toc}{section}{14. Future Research}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item \textbf{Genuine qualitative fieldwork and thematic saturation:} Conduct 20--30 audio-recorded, IRB-approved semi-structured interviews with purposively sampled Bangladeshi developers, QA leads, managers, and outsourcing practitioners to test Propositions P1--P3 empirically.
+\item \textbf{Direct engineering workflow and artifact audits:} Triangulate self-reported survey scores against inspection of internal AI policies, CI/CD pipelines, pull-request review checklists, dataset datasheets, and model cards inside participating firms.
+\item \textbf{Client--vendor responsibility and contract modelling:} Develop and validate structured RACI-style responsibility allocation instruments specifically capturing international client contracts, cross-vendor handoffs, and production monitoring access.
+\item \textbf{Validated multi-item measurement instruments:} Construct and psychometrically validate multi-item scales separating \textbf{AI-assisted development} practices (prompt privacy, generated-code security scanning, attribution) from \textbf{AI-enabled product} practices (fairness metrics, explainability, drift monitoring).
+\item \textbf{Larger probability or stratified industry surveys:} Collaborate with national software industry associations to achieve broader coverage of startups, micro-firms, and regional tech hubs outside major metropolitan centres.
+\item \textbf{Longitudinal and interventional field studies:} Evaluate whether introducing lightweight ethical checklists, formal policies, and structured training modules measurably narrows implementation gaps over 6--12 month production cycles.
+\item \textbf{Cross-country comparative studies:} Compare Bangladesh with peer software-exporting and emerging digital economies (e.g., India, Vietnam, Kenya, Eastern Europe) to disentangle local institutional factors from global supply-chain constraints.
+\item \textbf{AI-generated code review and governance practices:} Empirically measure how software teams verify, test, and track AI-generated code within real pull-request and QA workflows.
+\end{enumerate}
+\vspace{4pt}
+\section*{15. Conclusion}
+\addcontentsline{toc}{section}{15. Conclusion}
+This study provides a transparent, reproducible empirical baseline of ethical AI importance, reported organisational implementation, and associated governance drivers across \textit{n} = 114 software professionals in Bangladesh. Answering \textbf{RQ1} and \textbf{RQ2}, practitioners strongly endorse all five ethical dimensions (\textit{M} = 4.140--4.746), yet reported organisational implementation lags substantially across every dimension (\textit{M} = 2.623--3.746), yielding large paired implementation gaps (\textit{M} = 1.000--1.588, all $p_{\mathrm{Holm}}$ $\le$ 2.05e-16), led by \textit{Accountability and Human Oversight} and \textit{Fairness and Non-Discrimination}. Answering \textbf{RQ3--RQ5}, implementation gaps are structured primarily by organisational-level mechanisms---presence of formal AI policies and/or training ($|r_{\mathrm{rb}}|$ = 0.613), structured AI ethics training ($\varepsilon^2$ = 0.357 on implementation, whereas individual self-learning shows no advantage over no training), organisational type ($\varepsilon^2$ = 0.156), firm size ($\varepsilon^2$ = 0.151), and operational delivery pressure (21.93\% top barrier)---rather than individual role, experience, or AI-use context. Both outsourcing/vendor firms (Gap \textit{M} = 1.519) and domestic product organisations (Gap \textit{M} = 1.669) trail enterprise/internal IT (Gap \textit{M} = 1.070) sharply, highlighting the need for proportionate organisational governance, structured practitioner training, and clear accountability structures verified through future qualitative fieldwork and workflow audits.
+
+\vspace{4pt}
+\section*{16. Declarations}
+\addcontentsline{toc}{section}{16. Declarations}
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+\item \textbf{Ethics approval and consent:} [AUTHOR TO CONFIRM --- Institutional ethics committee / IRB name, approval protocol number, and approval date. Note: \texttt{\small Survey\_\allowbreak{}Raw.csv} did not store a separate consent flag column.]
+\item \textbf{Informed consent:} [AUTHOR TO CONFIRM --- Details of participant information sheet and online informed consent procedure administered prior to survey completion.]
+\item \textbf{Data availability:} Raw survey data (\texttt{\small Dataset/rowdata/Survey\_\allowbreak{}Raw.csv}) and cleaned analysis datasets (\texttt{\small Results/02\_\allowbreak{}Cleaned\_\allowbreak{}Data/Survey\_\allowbreak{}Cleaned.csv}) are stored in the project repository; public release terms and anonymisation governance are [AUTHOR TO CONFIRM]. The quarantined synthetic summary file (\texttt{\small Dataset/rowdata/Interview\_\allowbreak{}Raw.csv}) is excluded from empirical inference and flagged transparently.
+\item \textbf{Code availability:} All reproducible Python analysis scripts (\texttt{\small src/01\_\allowbreak{}inspect\_\allowbreak{}data.py} through \texttt{\small src/09\_\allowbreak{}prepare\_\allowbreak{}manuscript\_\allowbreak{}assets.py}), configuration files (\texttt{\small config/}), automated quality-control tests (\texttt{\small tests/test\_\allowbreak{}pipeline.py}), and single-command runner (\texttt{\small run\_\allowbreak{}pipeline.py}) are available in the project repository ([REPOSITORY URL --- AUTHOR TO CONFIRM]).
+\item \textbf{Funding:} [AUTHOR TO CONFIRM --- Grant numbers, funding agencies, or statement of no external funding.]
+\item \textbf{Conflict of interest:} [AUTHOR TO CONFIRM --- Statement declaring competing financial or non-financial interests, or none.]
+\item \textbf{Author contributions:} [AUTHOR TO CONFIRM --- CRediT author contribution statement.]
+\item \textbf{Acknowledgements:} [AUTHOR TO CONFIRM --- Acknowledgements of participating organisations, pilot reviewers, or institutional support.]
+\end{itemize}
+\vspace{4pt}
+\clearpage
+\section*{17. References}
+\addcontentsline{toc}{section}{17. References}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Amugongo, L. M., Kriebitz, A., Boch, A., \& Lütge, C. (2023). Operationalising AI ethics through the agile software development lifecycle: A case study of AI-enabled mobile health applications. \textit{AI and Ethics}. \url{https://doi.org/10.1007/s43681-023-00331-3}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Begum, Z., Khan, M. S. A., Hafiz, M., Islam, M. S., \& Shoyaib, M. (2008). Software development standard and software engineering practice: A case study of Bangladesh. \textit{Journal of Bangladesh Academy of Sciences}, \textit{32}(2), 131--141. \url{https://doi.org/10.3329/jbas.v32i2.2432}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Borenstein, J., \& Howard, A. (2021). Emerging challenges in AI and the need for AI ethics education. \textit{AI and Ethics}, \textit{1}(1), 61--65. \url{https://doi.org/10.1007/s43681-020-00002-7}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Chakraborty, P., Hasan, K., Iqbal, A., Uddin, G., \& Shahriyar, R. (2024). A comparative study of software development practices in Bangladesh, an emerging country. \textit{International Journal of Software Engineering, Technology and Applications}, \textit{2}(2), 149--187. \url{https://doi.org/10.1504/IJSETA.2024.140232}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Damian, D. (2007). Stakeholders in global requirements engineering: Lessons learned from practice. \textit{IEEE Software}, \textit{24}(2), 21--27. \url{https://doi.org/10.1109/MS.2007.55}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., Luetge, C., Madelin, R., Pagallo, U., Rossi, F., Schafer, B., Valcke, P., \& Vayena, E. (2018). AI4People---An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations. \textit{Minds and Machines}, \textit{28}(4), 689--707. \url{https://doi.org/10.1007/s11023-018-9482-5}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Garrett, N., Beard, N., \& Fiesler, C. (2020). More than "if time allows": The role of ethics in AI education. In \textit{Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES '20)} (pp. 272--278). ACM. \url{https://doi.org/10.1145/3375627.3375868}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Gebru, T., Morgenstern, J., Vecchione, B., Wortman Vaughan, J., Wallach, H., Daumé III, H., \& Crawford, K. (2021). Datasheets for datasets. \textit{Communications of the ACM}, \textit{64}(12), 86--92. \url{https://doi.org/10.1145/3458723}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Holm, S. (1979). A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, \textit{6}(2), 65--70. \url{https://www.jstor.org/stable/4615733}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Holstein, K., Wortman Vaughan, J., Daumé III, H., Dudík, M., \& Wallach, H. (2019). Improving fairness in machine learning systems: What do industry practitioners need? In \textit{Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19)} (Paper 600). ACM. \url{https://doi.org/10.1145/3290605.3300830}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small ISO/IEC. (2023). \textit{ISO/IEC 42001:2023 Information technology --- Artificial intelligence --- Management system}. International Organization for Standardization.\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Jobin, A., Ienca, M., \& Vayena, E. (2019). The global landscape of AI ethics guidelines. \textit{Nature Machine Intelligence}, \textit{1}(9), 389--399. \url{https://doi.org/10.1038/s42256-019-0088-2}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Kitchenham, B. A., \& Pfleeger, S. L. (2008). Personal opinion surveys. In F. Shull, J. Singer, \& D. I. K. Sjøberg (Eds.), \textit{Guide to advanced empirical software engineering} (pp. 63--92). Springer. \url{https://doi.org/10.1007/978-1-84800-044-4}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Lu, Q., Zhu, L., Xu, X., Whittle, J., Zowghi, D., \& Jacquet, A. (2024). Responsible AI pattern catalogue: A collection of best practices for AI governance and engineering. \textit{ACM Computing Surveys}, \textit{56}(7), Article 173. \url{https://doi.org/10.1145/3626234}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., \& Gebru, T. (2019). Model cards for model reporting. In \textit{Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* '19)} (pp. 220--229). ACM. \url{https://doi.org/10.1145/3287560.3287596}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Mittelstadt, B. (2019). Principles alone cannot guarantee ethical AI. \textit{Nature Machine Intelligence}, \textit{1}(11), 501--507. \url{https://doi.org/10.1038/s42256-019-0114-4}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Morley, J., Floridi, L., Kinsey, L., \& Elhalal, A. (2020). From what to how: An initial review of publicly available AI ethics tools, methods and research to translate principles into practices. \textit{Science and Engineering Ethics}, \textit{26}(4), 2141--2168. \url{https://doi.org/10.1007/s11948-019-00165-5}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small National Institute of Standards and Technology [NIST]. (2023). \textit{Artificial intelligence risk management framework (AI RMF 1.0)} (NIST AI 100-1). U.S. Department of Commerce. \url{https://doi.org/10.6028/NIST.AI.100-1}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Okolo, C. T., Dell, N., \& Vashistha, A. (2022). Making AI explainable in the Global South: A systematic review. In \textit{Proceedings of the ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies (COMPASS '22)} (pp. 439--452). ACM. \url{https://doi.org/10.1145/3530190.3534802}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Pant, A., Hoda, R., Spiegler, S. V., Tantithamthavorn, C., \& Turhan, B. (2024a). Ethics in the age of AI: An analysis of AI practitioners' awareness and challenges. \textit{ACM Transactions on Software Engineering and Methodology}. \url{https://doi.org/10.1145/3635715}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Pant, A., Hoda, R., Tantithamthavorn, C., \& Turhan, B. (2024b). Ethics in AI through the practitioner's view: A grounded theory literature review. \textit{Empirical Software Engineering}, \textit{29}, Article 67. \url{https://doi.org/10.1007/s10664-024-10465-5}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Pearce, H., Ahmad, B., Tan, B., Dolan-Gavitt, B., \& Karri, R. (2022). Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions. In \textit{2022 IEEE Symposium on Security and Privacy (SP)} (pp. 754--768). IEEE. \url{https://doi.org/10.1109/SP46214.2022.9833571}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Perry, N., Srivastava, M., Kumar, D., \& Boneh, D. (2023). Do users write more insecure code with AI assistants? In \textit{Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS '23)} (pp. 2785--2799). ACM. \url{https://doi.org/10.1145/3576915.3623157}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Raji, I. D., Smart, A., White, R. N., Mitchell, M., Gebru, T., Hutchinson, B., Smith-Loud, J., Theron, D., \& Barnes, P. (2020). Closing the AI accountability gap: Defining an end-to-end framework for internal algorithmic auditing. In \textit{Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency (FAT* '20)} (pp. 33--44). ACM. \url{https://doi.org/10.1145/3351095.3372873}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Rakova, B., Yang, J., Cramer, H., \& Chowdhury, R. (2021). Where responsible AI meets reality: Practitioner perspectives on enablers for shifting organizational practices. \textit{Proceedings of the ACM on Human-Computer Interaction}, \textit{5}(CSCW1), Article 7. \url{https://doi.org/10.1145/3449081}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Saltz, J. S., Skirpan, M. W., Fiesler, C., Gorelick, M., Yeh, T., Heckman, R., Dewar, N. I., \& Beard, N. (2019). Integrating ethics within machine learning courses. \textit{ACM Transactions on Computing Education}, \textit{19}(4), Article 32. \url{https://doi.org/10.1145/3341164}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Schiff, D. S., Rakova, B., Ayesh, A., Fanti, A., \& Lennon, M. (2021). Explaining the principles to practices gap in AI. \textit{IEEE Technology and Society Magazine}, \textit{40}(2), 81--94. \url{https://doi.org/10.1109/MTS.2021.3056286}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Tjia, P. F. (2003). The software industry in Bangladesh and its links to the Netherlands. \textit{The Electronic Journal on Information Systems in Developing Countries}, \textit{14}(1), 1--8. \url{https://doi.org/10.1002/j.1681-4835.2003.tb00085.x}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Tomczak, M., \& Tomczak, E. (2014). The need to report effect size estimates revisited. An overview of some recommended measures of effect size. \textit{Trends in Sport Sciences}, \textit{21}(1), 19--25.\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Vakkuri, V., Kemell, K.-K., Kultanen, J., \& Abrahamsson, P. (2020). The current state of industrial practice in artificial intelligence ethics. \textit{IEEE Software}, \textit{37}(4), 50--57. \url{https://doi.org/10.1109/MS.2020.2985621}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Widder, D. G., \& Nafus, D. (2023). Dislocated accountabilities in the "AI supply chain": Modularity and developers' notions of responsibility. \textit{Big Data \& Society}, \textit{10}(1). \url{https://doi.org/10.1177/20539517231177620}\par}\vspace{4pt}
+{\setlength{\parindent}{0pt}\hangindent=1.5em\hangafter=1\small Wohlin, C., Runeson, P., Höst, M., Ohlsson, M. C., Regnell, B., \& Wesslén, A. (2012). \textit{Experimentation in software engineering}. Springer. \url{https://doi.org/10.1007/978-3-642-29044-2}\par}\vspace{4pt}
+\end{document}
