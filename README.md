@@ -2,6 +2,7 @@
 
 **Manuscript Title:** *Ethical AI in Software Production: An Empirical Study of Organisational Governance and Implementation Gaps in Bangladesh*
 
+
 This repository contains the complete, reproducible Python research pipeline, statistical outputs, publication figures, quality-control tests, and manuscript deliverables (`Research_Paper.md` and `Research_Paper.pdf`) investigating the gap between perceived ethical AI importance and reported organisational implementation in the Bangladeshi software industry.
 
 ---
